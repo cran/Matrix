@@ -278,12 +278,6 @@ mat2triplet <- function(x, uniqT = FALSE) {
     else list(i = T@i + 1L, j = T@j + 1L, x = T@x)
 }
 
-.validateCsparse <- function(x, sort.if.needed = FALSE) {
-    if(sort.if.needed)
-        .Call(CsparseMatrix_validate_maybe_sorting, x)
-    else .Call(CsparseMatrix_validate, x)
-}
-
 dmperm <- function(x, nAns = 6L, seed = 0L) {
     ## NB: result is determined entirely by nonzero pattern of 'x'
     stopifnot(length(nAns <- as.integer(nAns)) == 1L, any(nAns == 2L * (1L:3L)),
@@ -448,4 +442,15 @@ colScale <- function(x, d) {
     if(is.list(dn <- dimnames(x)))
         y@Dimnames <- dn
     y
+}
+
+.checkGroupGeneric <- function(group, generic) {
+    nyi <- switch(group,
+                  "Ops" = generic == "logaddexp" || generic == "logsubexp",
+                  "Summary" = generic == "logsumexp",
+                  FALSE)
+    if (nyi)
+        stop(gettextf("'%s' is not yet implemented in method for '%s'",
+                      generic, group),
+             domain = NA)
 }

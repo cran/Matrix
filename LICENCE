@@ -1,14 +1,14 @@
-R package Matrix is developed on R-Forge and released on CRAN.  It has
+R package Matrix is developed on Codeberg and released on CRAN.  It has
 two components:
 
 1. The source code of Matrix, excluding external libraries, is contained
    primarily in R/*.R, src/*.[ch], man/*.Rd, tests/*.R, vignettes/*.Rnw,
    inst/*.R, and inst/include/*.  It is licensed under the GNU GPL,
    version 3, pasted below.  The files were created and are maintained
-   by Douglas Bates, Martin Maechler, and Mikael Jagan, hence they are:
+   by Douglas Bates, Martin Maechler, and Mikael Jagan.  They are:
 
    Copyright (C) 1999-2020 Douglas Bates, Martin Maechler
-   Copyright (C) 2021-2024 Douglas Bates, Martin Maechler, Mikael Jagan
+   Copyright (C) 2021-2026 Douglas Bates, Martin Maechler, Mikael Jagan
 
 2. Matrix contains patched versions of external libraries CXSparse,
    AMD, COLAMD, CCAMD, CCOLAMD, and CHOLMOD, all from the SuiteSparse
@@ -20,17 +20,17 @@ two components:
    is the METIS library, which uses the Apache licence, version 2.0.
    Licence files and copyrights are copied under inst/doc/SuiteSparse.
 
-Douglas M. Bates
-University of Wisconsin-Madison
-bates@stat.wisc.edu
+Douglas Bates
+University of Wisconsin-Madison | R Core Team (1998-2024)
+bates@stat.wisc.edu | bates@r-project.org
 
 Martin Maechler
-ETH Zurich
+ETH Zurich | R Core Team (1997-)
 maechler@stat.math.ethz.ch | maechler@r-project.org
 
 Mikael Jagan
-McMaster University
-jaganmn@mcmaster.ca
+Dana-Farber Cancer Institute | R Core Team (2026-)
+mikael@ds.dfci.harvard.edu | jagan@r-project.org
 
 
 The following is obtained from http://www.gnu.org/licenses/gpl-3.0.txt :

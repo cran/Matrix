@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: R-Matrix 1.3-3\n"
 "Report-Msgid-Bugs-To: bugs.r-project.org\n"
-"POT-Creation-Date: 2024-03-15 17:22\n"
+"POT-Creation-Date: 2026-12-03 17:01\n"
 "PO-Revision-Date: 2021-04-14 12:18+0200\n"
 "Last-Translator: Daniele Medri <dmedri@gmail.com>\n"
 "Language-Team: Italian https://github.com/dmedri/R-italian-lang\n"
@@ -39,6 +39,10 @@ msgstr "non è possibile la coercizione degli 'NA' in \"nsparseMatrix\""
 msgid "non0.i() not yet implemented for class %s"
 msgstr "non ancora implementato per la classe %s"
 
+#, fuzzy
+msgid "'%s' is not yet implemented in method for '%s'"
+msgstr "'%s()' non è ancora implementato per il tipo elemento '%s'"
+
 msgid "%s=\"%s\" invalid for %s@uplo=\"%s\""
 msgstr ""
 
@@ -54,8 +58,8 @@ msgid "matrix is not square"
 msgstr "la matrice non è diagonale"
 
 msgid ""
-"'%1$s' is not \"%2$s1\", \"%2$s1.\", \"%3$s\", \"%3$s.\", \"%3$s1\", \"%3$s1."
-"\", or \"%4$s\""
+"'%1$s' is not \"%2$s1\", \"%2$s1.\", \"%3$s\", \"%3$s.\", \"%3$s1\", "
+"\"%3$s1.\", or \"%4$s\""
 msgstr ""
 
 #, fuzzy
@@ -300,6 +304,9 @@ msgid "invalid class \"%s\" in '%s'"
 msgstr "stringa 'col.names' non valida: %s"
 
 msgid "%s length cannot exceed %s"
+msgstr ""
+
+msgid "coercion from \"%s\" to \"%s\" is not defined"
 msgstr ""
 
 msgid "'A' must be a square matrix"
@@ -959,6 +966,13 @@ msgstr ""
 "non è possibile convertire la classe \"dgTMatrix\" non simmetrica nella "
 "classe \"dsCMatrix\""
 
+msgid "Notify maintainer(\"Matrix\") of your need for sort.if.needed=TRUE."
+msgstr ""
+
+msgid ""
+"A safer, allocating replacement for that usage may be provided upon request."
+msgstr ""
+
 #, fuzzy
 msgid "invalid 'Class2'"
 msgstr "'data' non valido"
@@ -1066,8 +1080,8 @@ msgstr "'data' non valido"
 #~ msgid ""
 #~ "number of non zeros is smaller than 'nnz' because of duplicated (i,j)s"
 #~ msgstr ""
-#~ "il numero di valori non-zero è inferiore a 'nnz' a causa di duplicati (i,"
-#~ "j)s"
+#~ "il numero di valori non-zero è inferiore a 'nnz' a causa di duplicati "
+#~ "(i,j)s"
 
 #~ msgid "'times >= 0' is required"
 #~ msgstr "'times >= 0' è richiesto"
@@ -1163,8 +1177,8 @@ msgstr "'data' non valido"
 
 #~ msgid "trimmed mean of 'sparseVector' -- suboptimally using as.numeric(.)"
 #~ msgstr ""
-#~ "media tagliata di 'sparseVector' -- in modo non ottimale usando as."
-#~ "numeric (.)"
+#~ "media tagliata di 'sparseVector' -- in modo non ottimale usando "
+#~ "as.numeric (.)"
 
 #~ msgid "invalid dimnames given for %s object"
 #~ msgstr "i nomi di dimensioni non sono validi per l'oggetto %s"
@@ -1207,8 +1221,8 @@ msgstr "'data' non valido"
 #~ msgid ""
 #~ "nargs() = %d.  Extraneous illegal arguments inside '[ .. ]' (i.logical)?"
 #~ msgstr ""
-#~ "nargs() = %d.  Argomenti illegali estranei all'interno di '[ .. ]' (i."
-#~ "logical)?"
+#~ "nargs() = %d.  Argomenti illegali estranei all'interno di '[ .. ]' "
+#~ "(i.logical)?"
 
 #~ msgid ""
 #~ "m[<ij-matrix>]: inefficiently indexing single elements - should not "

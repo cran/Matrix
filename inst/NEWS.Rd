@@ -2,8 +2,112 @@
 %% news(db = tools:::.build_news_db_from_package_NEWS_Rd("<Matrix>/inst/NEWS.Rd"))
 \name{NEWS}
 \title{News for \R{} Package \pkg{Matrix}}
-\encoding{UTF-8}
-\newcommand{\MPR}{\pkg{Matrix} \href{https://R-forge.R-project.org/tracker/index.php?func=detail&aid=#1&group_id=61&atid=294}{PR##1}}
+\newcommand{\MPR}{R-Forge PR##1}
+\section{Changes in version 1.7-7 (2026-12-04)}{
+  \subsection{Deprecated and Defunct}{
+    \itemize{
+      \item \code{Matrix::det} is deprecated in favour of
+      \code{base::det}.  When \pkg{Matrix} \eqn{\ge}{>=} 1.7-7 is
+      loaded, \code{base::det} dispatches S4 methods for
+      \code{Matrix::determinant} via an S3 method for
+      \code{base::determinant}; see \sQuote{Methods} below.  This
+      mechanism eliminates the need to mask \code{base::det} with a copy
+      whose environment is the \pkg{Matrix} namespace.\cr
+      \cr
+      Exceptionally, calls to \code{Matrix::det} do not signal a
+      deprecation warning, as amending \code{body(Matrix::det)} in order
+      to signal such a warning would alert \code{library} to masking of
+      \code{base::det}, causing \code{library(Matrix)} to signal a
+      disruptive message.
+
+      \item \code{uniqTsparse} is deprecated in favour of
+      \code{asUniqueT} (exported in \pkg{Matrix} version 1.6-2).
+
+      \item \code{.SuiteSparse_version} is deprecated in favour of
+      \code{Matrix.Version} (exported in \pkg{Matrix} version 1.6-2).
+      \code{Matrix.Version()[["suitesparse"]]}
+      and \code{.SuiteSparse_version()} are equivalent.
+
+      \item Several utilities for coercion, exported experimentally
+      since \pkg{Matrix} version 1.5-4 and superceded since \pkg{Matrix}
+      version 1.6-1, are deprecated.
+      \itemize{
+        \item \code{.CR2RC}, \code{.CR2T}, and \code{.T2CR} are
+        deprecated in favour of one of \code{.M2C}, \code{.M2R}, and
+        \code{.M2T}, according to the desired value class.
+
+        \item \code{.tCR2RC} is deprecated in favour of \code{.tCRT}.
+
+        \item \code{.dense2kind} and \code{.sparse2kind} are deprecated
+        in favour of \code{.M2kind}.
+
+        \item \code{.dense2g} and \code{.sparse2g} are deprecated in
+        favour of \code{.M2gen}.
+
+        \item \code{.dense2m} and \code{.sparse2m} are deprecated in
+        favour of \code{.M2m}.
+
+        \item \code{.dense2v} and \code{.sparse2v} are deprecated in
+        favour of \code{.M2v}.
+      }
+
+      \item \code{.validateCsparse} is deprecated in favour of
+      \code{getValidity(getClass("CsparseMatrix"))}.  (More idiomatic is
+      \code{validObject}, but that tests \dQuote{more}.)  The behaviour
+      of \code{.validateCsparse(x, sort.if.needed = TRUE)} is not
+      replaced as that could permute \code{x@i} and \code{x@x} in place,
+      affecting all references to those objects.  A safer, allocating
+      replacement for that usage may be provided upon request.
+      Note that in place sorting is still available to experts via
+      registration of \proglang{C} routine \code{cholmod_sort}.
+    }
+  }
+  \subsection{Compatibility}{
+    \itemize{
+      \item Methods for group generic function \code{Ops} signal an
+      error indicating \dQuote{not yet implemented} when called from
+      \code{logaddexp} or \code{logsubexp}, in anticipation of
+      \pkg{base} providing those functions as group members.
+      Analogously, methods for \code{Summary} signal an error when
+      called from \code{logsumexp}.  Tests are adapted accordingly.
+
+      \item Some tests were adapted to a possible future default
+      version of \code{stopifnot(*, ..., allow.logical0 = FALSE)}.
+    }
+  }
+  \subsection{Documentation}{
+    \itemize{
+      \item Help topic \code{Matrix-package} is added so that
+      \code{package?Matrix} works.
+
+      \item \code{Matrix.Version} (exported in \pkg{Matrix} version
+      1.6-2) and \code{c.sparseVector} (exported in \pkg{Matrix} version
+      1.2-9) get help topics with usage and other details.
+    }
+  }
+  \subsection{Methods}{
+    \itemize{
+      \item S4 generic function \code{Matrix::determinant} is registered
+      as an S3 method for S3 generic function \code{base::determinant},
+      so that callers of the S3 generic function dispatch S4 methods
+      \emph{if} the argument matched to \code{x} inherits from virtual
+      S4 class \code{Matrix}.
+    }
+  }
+  \subsection{Bug Fixes}{
+    \itemize{
+      \item Coercion from \code{NULL} to virtual class
+      \code{sparseVector} signals an error indicating that the
+      coercion is not defined, no longer a \proglang{C} stack overflow
+      error.
+
+      \item \code{solve(a=<0-by-0>, b=<0-by-n>)}, \code{n >= 1} caused a
+      segfault for \code{a} of class \code{sparseLU} or class
+      \code{dtCMatrix}, in cases where the solution would be represented
+      in a sparse format.  Thanks to Norbert Kuder for the report.
+    }
+  }
+}
 
 \section{Changes in version 1.7-6 (2026-07-24)}{
   \subsection{Description}{
@@ -25,7 +129,9 @@
       \file{inst/include/Matrix/version.h}, stripping the \samp{R_}
       prefix of the original names \samp{R_MATRIX_PACKAGE_*}.  This
       change was accidental and is reverted.
-      \item Ported typo fix in \file{Intro2Matrix.Rnw} from trunk.
+
+      \item Typo in \file{vignettes/Intro2Matrix.Rnw} is fixed.  Thanks
+      to Duncan Murdoch for the report.
     }
   }
 }
@@ -282,7 +388,7 @@
       Versions and their components are defined in a header for use by
       packages with \code{LinkingTo: Matrix (>= 1.6-2)} in their
       \file{DESCRIPTION}.  See \file{inst/include/Matrix/version.h} and
-      (below) \code{Matrix.Version}.
+      \code{Matrix.Version()}.
 
       \item Reverse \code{LinkingTo} built under earlier versions of
       \pkg{Matrix} should be rebuilt from sources by users and

@@ -123,8 +123,7 @@ m.@i <- m.i <- mm@i[ip]
 m.@x <- m.x <- mm@x[ip]
 stopifnot(identical(1L, grep("not increasing within columns",
                              validObject(m., test = TRUE))))
-.validateCsparse(m., TRUE) # don't use this at home, boys!
-m. # now is fixed
+.M2C(.M2T(m.)) # now is fixed
 
 ## Make sure that validObject() objects...
 ## 1) to wrong 'p'

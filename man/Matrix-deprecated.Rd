@@ -4,10 +4,17 @@
 %
 \alias{..2dge}
 \alias{.C2nC}
+\alias{.CR2RC}
+\alias{.CR2T}
 \alias{.SuiteSparse_version}
+\alias{.T2CR}
 \alias{.T2Cmat}
 \alias{.asmatrix}
+\alias{.dense2g}
+\alias{.dense2kind}
+\alias{.dense2m}
 \alias{.dense2sy}
+\alias{.dense2v}
 \alias{.diag2mat}
 \alias{.diag2sT}
 \alias{.diag2tT}
@@ -22,6 +29,14 @@
 \alias{.n2dgT}
 \alias{.nC2d}
 \alias{.nC2l}
+\alias{.sparse2g}
+\alias{.sparse2kind}
+\alias{.sparse2m}
+\alias{.sparse2v}
+\alias{.tCR2RC}
+\alias{.validateCsparse}
+\alias{det}
+\alias{uniqTsparse}
 %
 \alias{atomicVector-class}
 \alias{compMatrix-class}
@@ -230,6 +245,24 @@
   of \pkg{Matrix} only and may be defunct as soon as the next release.
 }
 \usage{
+## Deprecated in 1.7-7
+det(x, \dots)
+uniqTsparse(x, class.x = class(x))
+.SuiteSparse_version()
+.CR2RC(from)
+.CR2T(from)
+.T2CR(from, Csparse = TRUE)
+.tCR2RC(from)
+.dense2kind(from, kind)
+.dense2g(from, kind = ".")
+.dense2m(from)
+.dense2v(from)
+.sparse2kind(from, kind, drop0 = FALSE)
+.sparse2g(from, kind = ".")
+.sparse2m(from)
+.sparse2v(from)
+.validateCsparse(x, sort.if.needed = FALSE)
+
 %% ## Deprecated in 1.6-0 ... on second thought, perhaps not yet
 %% \S4method{chol2inv}{CHMfactor}(x, ...)
 %% \S4method{coerce}{CHMfactor,Matrix}(from, to, strict = TRUE)

@@ -86,8 +86,6 @@
 \alias{Arith,dsparseVector,dsparseVector-method}
 % zsparse
 %
-\alias{c.sparseVector}
-%
 \description{Sparse Vector Classes: The virtual mother class
   \code{"sparseVector"} has the five actual daughter classes
    \code{"dsparseVector"}, \code{"isparseVector"},

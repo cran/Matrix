@@ -379,6 +379,7 @@ rm(Cmp.Mat.atomic)
 ##  -------  {also used for "Arith"}:
 Ops.x.x <- function(e1, e2)
 {
+    .checkGroupGeneric(.Method@generic, .Generic)
     d <- .Ops.checkDim(dim(e1), dim(e2))
     if((dens1 <- extends(c1 <- class(e1), "denseMatrix")))
         gen1 <- extends(c1, "generalMatrix")
@@ -1717,6 +1718,7 @@ setMethod("Ops", c(e1 = "ANY", e2 = "sparseVector"),
 
 setMethod("Ops", c(e1 = "sparseVector", e2 = "vector"),
           function(e1, e2) {
+              .checkGroupGeneric("Ops", .Generic)
               if(is.object(e2) || is.array(e2) || is.recursive(e2))
                   stop(gettextf("invalid class \"%s\" object in '%s' method",
                                 data.class(e2), "Ops"),
@@ -1755,6 +1757,7 @@ setMethod("Ops", c(e1 = "sparseVector", e2 = "vector"),
 
 setMethod("Ops", c(e1 = "vector", e2 = "sparseVector"),
           function(e1, e2) {
+              .checkGroupGeneric("Ops", .Generic)
               if(is.object(e1) || is.array(e1) || is.recursive(e1))
                   stop(gettextf("invalid class \"%s\" object in '%s' method",
                                 data.class(e1), "Ops"),
@@ -1793,6 +1796,7 @@ setMethod("Ops", c(e1 = "vector", e2 = "sparseVector"),
 
 
 Ops.spV.spV <- function(e1, e2) {
+    .checkGroupGeneric(.Method@generic, .Generic)
     n1 <- e1@length
     n2 <- e2@length
     if(!n1 || !n2) ## return 0-length :
@@ -1917,6 +1921,7 @@ Ops.M.spV <- function(e1, e2) {
 }## {Ops.M.spV}
 
 Ops.spV.M <- function(e1, e2) {
+    .checkGroupGeneric(.Method@generic, .Generic)
     n1 <- e1@length
     d <- e2@Dim
     n2 <- prod(d)
@@ -1966,6 +1971,7 @@ rm(Ops.M.spV, Ops.spV.M)
 
 ## Use as S4 method for several signatures ==>  using callGeneric()
 diagOdiag <- function(e1,e2) {
+    .checkGroupGeneric(.Method@generic, .Generic)
     ## result should also be diagonal _ if possible _
     r <- callGeneric(.diag.x(e1), .diag.x(e2)) # error if not "compatible"
     ## Check what happens with non-diagonals, i.e. (0 o 0), (FALSE o 0), ...:
@@ -2033,6 +2039,7 @@ rm(diagOdiag)
 ##    {also when other is sparse: do these "here" --
 ##     before conversion to sparse, since that loses "diagonality"}
 diagOtri <- function(e1,e2) {
+    .checkGroupGeneric(.Method@generic, .Generic)
     ## result must be triangular
     r <- callGeneric(d1 <- .diag.x(e1), diag(e2)) # error if not "compatible"
     ## Check what happens with non-diagonals, i.e. (0 o 0), (FALSE o 0), ...:
@@ -2241,6 +2248,7 @@ if(FALSE) {
 for(arg2 in c("numeric","logical"))
 setMethod("Ops", c(e1 = "ddiMatrix", e2 = arg2),
           function(e1,e2) {
+              .checkGroupGeneric("Ops", .Generic)
               n <- e1@Dim[1L]
               if(length(e2) == 0L)
                   return(if(n) logical()
@@ -2276,6 +2284,7 @@ rm(arg2)
 for(arg2 in c("numeric","logical"))
 setMethod("Ops", c(e1 = "ldiMatrix", e2 = arg2),
           function(e1,e2) {
+              .checkGroupGeneric("Ops", .Generic)
               n <- e1@Dim[1L]
               if(length(e2) == 0L)
                   return(if(n) logical() else e1)

@@ -28,19 +28,6 @@
 \alias{.ind2sparse}
 \alias{.m2sparse}
 \alias{.tCRT}
-% coercions, predating API finalization, hence no longer documented:
-\alias{.CR2RC}
-\alias{.CR2T}
-\alias{.T2CR}
-\alias{.dense2g}
-\alias{.dense2kind}
-\alias{.dense2m}
-\alias{.dense2v}
-\alias{.sparse2g}
-\alias{.sparse2kind}
-\alias{.sparse2m}
-\alias{.sparse2v}
-\alias{.tCR2RC}
 % other direct methods:
 \alias{.diag.dsC}
 \alias{.solve.dgC.lu}

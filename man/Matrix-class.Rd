@@ -89,9 +89,6 @@
 %
 \alias{c.Matrix}
 %
-\alias{Matrix.Version} % FIXME: belongs in non-existent Matrix-package.Rd
-\alias{det}            % FIXME: ditto
-%
 \description{
   The \code{Matrix} class is a class contained by all actual
   classes in the \pkg{Matrix} package.  It is a \dQuote{virtual} class.
@@ -112,10 +109,7 @@
       compute the (\eqn{\log}) determinant of \code{x}.  The method
       chosen depends on the actual Matrix class of \code{x}.  Note that
       \code{\link[base]{det}} also works for all our matrices, calling the
-      appropriate \code{determinant()} method.  The \code{Matrix::det}
-      is an exact copy of \code{base::det}, but in the correct
-      namespace, and hence calling the S4-aware version of
-      \code{determinant()}.).}
+      appropriate \code{determinant()} method.}
     \item{diff}{\code{signature(x = "Matrix")}: As \code{\link{diff}()}
       for traditional matrices, i.e., applying \code{diff()} to each
       column.}

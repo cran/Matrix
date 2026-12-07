@@ -189,7 +189,7 @@ Cholesky(A, \dots)
   Lucas, C. (2004).
   \emph{LAPACK-style codes for level 2 and 3 pivoted Cholesky factorizations}.
   LAPACK Working Note, Number 161.
-  \url{https://www.netlib.org/lapack/lawnspdf/lawn161.pdf}
+  \url{https://netlib.org/lapack/lawnspdf/lawn161.pdf}
 
   Chen, Y., Davis, T. A., Hager, W. W., & Rajamanickam, S. (2008).
   Algorithm 887: CHOLMOD, supernodal sparse Cholesky factorization

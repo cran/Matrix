@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Matrix 1.7-1\n"
-"POT-Creation-Date: 2024-10-17 13:22\n"
+"Project-Id-Version: Matrix 1.7-7\n"
+"POT-Creation-Date: 2026-12-03 17:01\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,6 +23,9 @@ msgid "cannot coerce matrix of type \"%s\" to %s"
 msgstr ""
 
 msgid "non0.i() not yet implemented for class %s"
+msgstr ""
+
+msgid "'%s' is not yet implemented in method for '%s'"
 msgstr ""
 
 msgid "%s=\"%s\" invalid for %s@uplo=\"%s\""
@@ -251,6 +254,9 @@ msgid "invalid class \"%s\" in '%s'"
 msgstr ""
 
 msgid "%s length cannot exceed %s"
+msgstr ""
+
+msgid "coercion from \"%s\" to \"%s\" is not defined"
 msgstr ""
 
 msgid "'A' must be a square matrix"
@@ -803,6 +809,12 @@ msgid "'%s' has length 0 but '%s' does not"
 msgstr ""
 
 msgid "attempt to coerce matrix with NA to %s"
+msgstr ""
+
+msgid "Notify maintainer(\"Matrix\") of your need for sort.if.needed=TRUE."
+msgstr ""
+
+msgid "A safer, allocating replacement for that usage may be provided upon request."
 msgstr ""
 
 msgid "invalid 'Class2'"

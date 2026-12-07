@@ -9,10 +9,13 @@ c.Matrix <- function(...) {
 }
 
 c.sparseVector <- function(...) {
-    N <- nargs()
-    if(N == 0L)
+    args <- list(...)
+    if (all(isNULL <- vapply(args, is.null, FALSE)))
         return(NULL)
-    args        <- lapply(list(...), as, "sparseVector")
+    if (any(isNULL))
+        args <- args[!isNULL]
+    N <- length(args)
+    args        <- lapply(args, as, "sparseVector")
     args.length <- vapply(args, slot, 0, "length")
     args.i      <- lapply(args, slot,         "i")
     args.nnz    <- lengths(args.i, FALSE)

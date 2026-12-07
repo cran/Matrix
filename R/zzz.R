@@ -224,93 +224,97 @@ Matrix.Version <- function() {
 }
 
 .dense2m <- .sparse2m <- function(from) {
-    if(FALSE) {
     .Deprecated(new = ".M2m", package = "Matrix")
-    }
     .M2m(from)
 }
 
 .dense2v <- .sparse2v <- function(from) {
-    if(FALSE) {
     .Deprecated(new = ".M2v", package = "Matrix")
-    }
     .M2v(from)
 }
 
 .dense2kind <- function(from, kind) {
-    if(FALSE) {
     .Deprecated(new = ".M2kind", package = "Matrix")
-    }
     .M2kind(from, kind)
 }
 
 .sparse2kind <- function(from, kind, drop0 = FALSE) {
-    if(FALSE) {
     .Deprecated(new = ".M2kind", package = "Matrix")
-    }
     .M2kind(if(drop0) .drop0(from) else from, kind)
 }
 
 .dense2g <- .sparse2g <- function(from, kind = ".") {
-    if(FALSE) {
     .Deprecated(new = ".M2gen", package = "Matrix")
-    }
     .M2gen(from, kind)
 }
 
 .CR2RC <- function(from) {
     if(.M.repr(from) != "C") {
-        if(FALSE) {
         .Deprecated(new = ".M2C", package = "Matrix")
-        }
         .M2C(from)
     } else {
-        if(FALSE) {
         .Deprecated(new = ".M2R", package = "Matrix")
-        }
         .M2R(from)
     }
 }
 
 .CR2T <- function(from) {
-    if(FALSE) {
     .Deprecated(new = ".M2T", package = "Matrix")
-    }
     .M2T(from)
 }
 
 .T2CR <- function(from, Csparse = TRUE) {
     if(Csparse) {
-        if(FALSE) {
         .Deprecated(new = ".M2C", package = "Matrix")
-        }
         .M2C(from)
     } else {
-        if(FALSE) {
         .Deprecated(new = ".M2R", package = "Matrix")
-        }
         .M2R(from)
     }
 }
 
 .tCR2RC <- function(from) {
-    if(FALSE) {
     .Deprecated(new = ".tCRT", package = "Matrix")
-    }
     .tCRT(from)
 }
 
-uniqTsparse <- function(x, class.x = class(x)) {
-    if(FALSE) {
-    .Deprecated(new = "asUniqueT", package = "Matrix")
+.validateCsparse <- function(x, sort.if.needed = FALSE) {
+    .Deprecated(new = "getValidity(getClass(\"CsparseMatrix\"))", package = "Matrix")
+    if(sort.if.needed) {
+        message(paste(gettext("Notify maintainer(\"Matrix\") of your need for sort.if.needed=TRUE."),
+                      gettext("A safer, allocating replacement for that usage may be provided upon request."),
+                      sep = "\n"),
+                domain = NA)
+        .Call(CsparseMatrix_validate_maybe_sorting, x)
     }
+    else .Call(CsparseMatrix_validate, x)
+}
+
+if (FALSE) {
+## Unfortunately, this way leads to "object is masked" message on attach
+det <- function (x, ...) {
+    if (is.call(e1 <- sys.call()[[1L]]) &&
+        ## avoiding check NOTE about Matrix::det, Matrix:::det
+        (identical(e1, e2 <- call( "::", quote(Matrix), quote(det))) ||
+         identical(e1, e2 <- call(":::", quote(Matrix), quote(det)))))
+        .Deprecated(old = deparse(e2), new = "det", package = "Matrix")
+    z <- determinant(x, logarithm = TRUE, ...)
+    c(z$sign * exp(z$modulus))
+}
+} else {
+## Hence continuing without deprecation warning, but still showing
+## deprecation in help("Matrix-deprecated"), news(package="Matrix")
+det <- base::det
+environment(det) <- environment()
+}
+
+uniqTsparse <- function(x, class.x = class(x)) {
+    .Deprecated(new = "asUniqueT", package = "Matrix")
     asUniqueT(x, isT = extends(class.x, "TsparseMatrix"))
 }
 
 .SuiteSparse_version <- function() {
-    if(FALSE) {
     .Deprecated(new = "Matrix.Version", package = "Matrix")
-    }
     Matrix.Version()[["suitesparse"]]
 }
 

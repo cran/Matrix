@@ -440,7 +440,7 @@ Diagonal <- function(n, x = NULL, names = FALSE)
     if(!(any(kind == (kind. <- "d")) || any(kind == (kind. <- "l"))))
         kind. <- "n"
     else if(any(z <- kind == "n"))
-        lst[z] <- lapply(lst[z], .sparse2kind, kind.)
+        lst[z] <- lapply(lst[z], .M2kind, kind.)
 
     shape. <-
         if(all(symmetric <- shape == "s"))
@@ -472,7 +472,7 @@ Diagonal <- function(n, x = NULL, names = FALSE)
     r <- new(paste0(kind., shape., "TMatrix"))
     r@Dim <- r@Dim <- c(i_off[n + 1L], j_off[n + 1L])
     if(shape. == "g")
-        lst[symmetric] <- lapply(lst[symmetric], .sparse2g)
+        lst[symmetric] <- lapply(lst[symmetric], .M2gen)
     else r@uplo <- uplo.
     r@i <- unlist(lapply(seq_len(n), function(k) i_off[k] + lst[[k]]@i),
                   FALSE, FALSE)

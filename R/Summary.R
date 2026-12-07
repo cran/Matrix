@@ -9,6 +9,7 @@
 
 setMethod("Summary", c(x = "denseMatrix"),
           function(x, ..., na.rm = FALSE) {
+              .checkGroupGeneric("Summary", .Generic)
               ## Avoid wrong overflow :
               if(.Generic == "sum")
                   return(sum (.Call(R_dense_sum , x, na.rm),
@@ -39,6 +40,7 @@ setMethod("Summary", c(x = "denseMatrix"),
 
 setMethod("Summary", c(x = "sparseMatrix"),
           function(x, ..., na.rm = FALSE) {
+              .checkGroupGeneric("Summary", .Generic)
               ## Avoid wrong overflow :
               if(.Generic == "sum")
                   return(sum (.Call(R_sparse_sum , x, na.rm),
@@ -88,6 +90,7 @@ setMethod("Summary", c(x = "sparseMatrix"),
 
 setMethod("Summary", c(x = "diagonalMatrix"),
           function(x, ..., na.rm = FALSE) {
+              .checkGroupGeneric("Summary", .Generic)
               kind <- .M.kind(x)
               switch(kind,
                      "n" = ,
@@ -122,6 +125,7 @@ setMethod("Summary", c(x = "diagonalMatrix"),
 
 setMethod("Summary", c(x = "indMatrix"),
           function(x, ..., na.rm = FALSE) {
+              .checkGroupGeneric("Summary", .Generic)
               nnz <- length(x@perm)
               y1 <- if(.Generic == "sum")
                         nnz
@@ -135,6 +139,7 @@ setMethod("Summary", c(x = "indMatrix"),
 
 setMethod("Summary", c(x = "sparseVector"),
           function(x, ..., na.rm = FALSE) {
+              .checkGroupGeneric("Summary", .Generic)
               kind <- .M.kind(x)
               zero <- switch(kind, "n" = , "l" = FALSE, "i" = 0L, "d" = 0, "z" = 0+0i)
               nnz <- length(i <- x@i)

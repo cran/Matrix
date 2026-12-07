@@ -407,8 +407,9 @@ i <- c(7:5, 2:4);assert.EQ.mat(T[i,i], ss[i,i])
 ## NA in indices  -- check that we get a helpful error message:
 i[2] <- NA
 er <- tryCatch(T[i,i], error = function(e)e)
+stopifnot(inherits(er, "error"))
 if(englishMsgs)
-stopifnot(as.logical(grep("indices.*sparse Matrices", er$message)))
+stopifnot(grepl("NA subscripts.* not supported .*sparse.*Matrix", er$message))
 
 N <- nrow(T)
 set.seed(11)

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Matrix 1.1-2-2\n"
 "Report-Msgid-Bugs-To: bugs.r-project.org\n"
-"POT-Creation-Date: 2024-03-15 17:22\n"
+"POT-Creation-Date: 2026-12-03 17:01\n"
 "PO-Revision-Date: 2014-03-27 14:47+0100\n"
 "Last-Translator: Łukasz Daniel <lukasz.daniel@gmail.com>\n"
 "Language-Team: Łukasz Daniel <lukasz.daniel@gmail.com>\n"
@@ -46,6 +46,12 @@ msgstr "nie można przekształcić wartości 'NA' na 'nsparseMatrix'"
 msgid "non0.i() not yet implemented for class %s"
 msgstr "jeszcze niezaimplementowane dla klasy %s"
 
+# Matrix/R/HBMM.R: 175
+# stop(sprintf(gettext("'%s()' is not yet implemented for element type '%s'", domain = "R-Matrix"), "readMM", elt), domain = NA)
+#, fuzzy
+msgid "'%s' is not yet implemented in method for '%s'"
+msgstr "'%s()' nie jest jeszcze zaimplementowany dla typu '%s' elementu"
+
 msgid "%s=\"%s\" invalid for %s@uplo=\"%s\""
 msgstr ""
 
@@ -66,8 +72,8 @@ msgid "matrix is not square"
 msgstr "macierz nie jest diagonalna"
 
 msgid ""
-"'%1$s' is not \"%2$s1\", \"%2$s1.\", \"%3$s\", \"%3$s.\", \"%3$s1\", \"%3$s1."
-"\", or \"%4$s\""
+"'%1$s' is not \"%2$s1\", \"%2$s1.\", \"%3$s\", \"%3$s.\", \"%3$s1\", "
+"\"%3$s1.\", or \"%4$s\""
 msgstr ""
 
 # Matrix/R/sparseVector.R: 235
@@ -471,6 +477,9 @@ msgid "invalid class \"%s\" in '%s'"
 msgstr "niepoprawny łańcuch 'col.names': %s"
 
 msgid "%s length cannot exceed %s"
+msgstr ""
+
+msgid "coercion from \"%s\" to \"%s\" is not defined"
 msgstr ""
 
 # Matrix/R/condest.R: 74
@@ -1425,6 +1434,13 @@ msgid "attempt to coerce matrix with NA to %s"
 msgstr ""
 "nie można przekształcić niesymetrycznej macierzy klasy \"dgTMatrix\" na "
 "klasę \"dsCMatrix\""
+
+msgid "Notify maintainer(\"Matrix\") of your need for sort.if.needed=TRUE."
+msgstr ""
+
+msgid ""
+"A safer, allocating replacement for that usage may be provided upon request."
+msgstr ""
 
 # Matrix/R/Matrix.R: 206
 # stop("invalid 'data'")

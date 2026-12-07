@@ -70,7 +70,6 @@ export(.M2C,
        .solve.dgC.qr,
        .tCRT,
        .updateCHMfactor,
-       .validateCsparse,
        Diagonal,
        Hilbert,
        KhatriRao,
@@ -91,7 +90,6 @@ export(.M2C,
        c.sparseVector,
        colScale,
        condest,
-       det,
        diagN2U,
        diagU2N,
        dimScale,
@@ -127,6 +125,12 @@ export(.M2C,
        sparseMatrix,
        sparseVector)
 
+## Deprecated since Matrix 1.7-7 {Oct 2026}
+export(.CR2RC, .CR2T, .SuiteSparse_version, .T2CR, .dense2g,
+       .dense2kind, .dense2m, .dense2v, .sparse2g, .sparse2kind,
+       .sparse2m, .sparse2v, .tCR2RC, .validateCsparse, det,
+       uniqTsparse)
+
 ## Deprecated since Matrix 1.5-4 {Apr 2023}
 export(..2dge, .C2nC, .T2Cmat, .asmatrix, .dense2sy,
        .diag2mat, .diag2sT, .diag2tT, .dsy2dsp, .dsy2mat, .dxC2mat,
@@ -134,11 +138,6 @@ export(..2dge, .C2nC, .T2Cmat, .asmatrix, .dense2sy,
 
 ## Defunct since Matrix 1.3-3 {May 2021}
 export(cBind, rBind)
-
-## Redundant now but not yet deprecated ...
-export(.CR2RC, .CR2T, .SuiteSparse_version, .T2CR, .dense2g, .dense2kind,
-       .dense2m, .dense2v, .sparse2g, .sparse2kind, .sparse2m, .sparse2v,
-       .tCR2RC, uniqTsparse)
 
 
 ## ---- S3 generic functions -------------------------------------------
@@ -153,6 +152,7 @@ S3method(as.matrix, Matrix)
 S3method(as.matrix, sparseVector)
 S3method(as.array, Matrix)
 S3method(as.array, sparseVector)
+S3method(determinant, Matrix, determinant) # S3 method is S4 generic function
 
 ## Because S4 dispatch is "hard" for c():
 ## S3method(c, Matrix) # breaks 7 rev. dep. {2023-09-08}

@@ -18,8 +18,6 @@
 \alias{diag<-,CsparseMatrix-method}
 \alias{t,CsparseMatrix-method}
 %
-\alias{.validateCsparse}
-%
 \description{The \code{"CsparseMatrix"} class is the virtual class of
   all sparse matrices coded in sorted compressed column-oriented form.
   Since it is a virtual class, no objects may be created from it.  See
@@ -94,7 +92,7 @@ Class \code{"Matrix"}, by class \code{"sparseMatrix"}.
   (\emph{with} slot arguments) automatically checks the validity.
 
   Now, you have to use \code{\link{sparseMatrix}} to achieve the same
-  functionality or know how to use \code{.validateCsparse()} to do so.
+  functionality.
 }
 \seealso{
   \code{\link{colSums}}, \code{\link{kronecker}}, and other such methods

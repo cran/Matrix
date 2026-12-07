@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Matrix 1.1-3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-17 13:22-0400\n"
+"POT-Creation-Date: 2026-12-03 17:01+0100\n"
 "PO-Revision-Date: 2015-07-15 17:14-0600\n"
 "Last-Translator:Chel Hee Lee  <chl948@mail.usask.ca>\n"
 "Language-Team: Chel Hee Lee  <chl948@mail.usask.ca>\n"
@@ -41,7 +41,7 @@ msgstr "슬롯 j는 열(column)내에서 증가하지 않습니다"
 msgid "'%s' is empty or not square"
 msgstr "정방행렬이 아닙니다."
 
-#: Csparse.c:59 Csparse.c:81 Csparse.c:104 solve.c:43 solve.c:988
+#: Csparse.c:59 Csparse.c:81 Csparse.c:104 solve.c:43 solve.c:1001
 #, fuzzy, c-format
 msgid "dimensions of '%s' and '%s' are inconsistent"
 msgstr "Dimensions of system to be solved are inconsistent"
@@ -60,8 +60,8 @@ msgstr ""
 #: coerce.c:908 coerce.c:1012 coerce.c:1498 coerce.c:1518 coerce.c:1528
 #: coerce.c:2058 coerce.c:2253 coerce.c:2259 coerce.c:2265 coerce.c:2394
 #: coerce.c:2401 coerce.c:2491 coerce.c:2626 coerce.c:2704 coerce.c:2726
-#: coerce.c:4324 coerce.c:4393 dense.c:690 matmult.c:939 matmult.c:1291
-#: solve.c:719 solve.c:972 solve.c:1104 sparse.c:1234 sparse.c:1626
+#: coerce.c:4324 coerce.c:4393 dense.c:695 matmult.c:939 matmult.c:1291
+#: solve.c:725 solve.c:985 solve.c:1117 sparse.c:1235 sparse.c:1627
 #, fuzzy, c-format
 msgid "invalid '%s' to '%s'"
 msgstr "'%s' 인자는 유효하지 않습니다"
@@ -107,14 +107,14 @@ msgstr ""
 msgid "number of columns of result is not a multiple of vector length"
 msgstr ""
 
-#: bind.c:626 bind.c:691 sparse.c:913 sparse.c:994
+#: bind.c:626 bind.c:691 sparse.c:914 sparse.c:995
 #, c-format
 msgid "%s cannot exceed %s"
 msgstr ""
 
 #: bind.c:756 bind.c:853 cholmod-common.c:976 cholmod-etc.c:333 coerce.c:29
 #: coerce.c:515 coerce.c:808 coerce.c:942 coerce.c:2769 coerce.c:3038
-#: coerce.c:3143 dense.c:913 matmult.c:151 matmult.c:212 matmult.c:291
+#: coerce.c:3143 dense.c:918 matmult.c:151 matmult.c:212 matmult.c:291
 #: matmult.c:379 matmult.c:456 matmult.c:550 matmult.c:868 subscript.c:1232
 #: subscript.c:1417 utils-R.c:32
 #, c-format
@@ -270,9 +270,9 @@ msgid "'%s' must be \"%s\" or \"%s\""
 msgstr "'%s'는 반드시 '%s'내에 있어야 합니다."
 
 #: coerce.c:246 coerce.c:493 coerce.c:790 coerce.c:914 coerce.c:1524
-#: coerce.c:1639 dense.c:316 dense.c:1096 dense.c:1672 dense.c:1677
-#: dense.c:1923 dense.c:2118 sparse.c:784 sparse.c:2449 sparse.c:3141
-#: sparse.c:3146 sparse.c:3151 sparse.c:3427 sparse.c:3664
+#: coerce.c:1639 dense.c:321 dense.c:1103 dense.c:1679 dense.c:1684
+#: dense.c:1930 dense.c:2125 sparse.c:785 sparse.c:2452 sparse.c:3144
+#: sparse.c:3149 sparse.c:3154 sparse.c:3430 sparse.c:3667
 #, fuzzy, c-format
 msgid "'%s' must be %s or %s"
 msgstr "'%s'는 반드시 '%s'내에 있어야 합니다."
@@ -322,111 +322,111 @@ msgstr ""
 msgid "attempt to pack a %s"
 msgstr "행렬식(determinant)를 얻기 위해서는 정방행렬을 사용해야 합니다."
 
-#: coerce.c:4327 dense.c:1226 sparse.c:2580
+#: coerce.c:4327 dense.c:1233 sparse.c:2583
 #, fuzzy, c-format
 msgid "'%s' must be %s or %s or %s"
 msgstr "'%s'는 반드시 '%s'내에 있어야 합니다."
 
-#: dense.c:204 dense.c:209 sparse.c:590 sparse.c:595
+#: dense.c:209 dense.c:214 sparse.c:591 sparse.c:596
 #, fuzzy, c-format
 msgid "'%s' (%d) must be an integer from %s (%d) to %s (%d)"
 msgstr "'%s'는 반드시 '%s'내에 있어야 합니다."
 
-#: dense.c:212 sparse.c:598
+#: dense.c:217 sparse.c:599
 #, fuzzy, c-format
 msgid "'%s' (%d) must be less than or equal to '%s' (%d)"
 msgstr "'%s'는 반드시 '%s'내에 있어야 합니다."
 
-#: dense.c:422 sparse.c:1070
+#: dense.c:427 sparse.c:1071
 #, c-format
 msgid "replacement diagonal has incompatible type \"%s\""
 msgstr ""
 
-#: dense.c:431 sparse.c:1079
+#: dense.c:436 sparse.c:1080
 msgid "replacement diagonal has wrong length"
 msgstr ""
 
-#: dense.c:616 sparse.c:1275
+#: dense.c:621 sparse.c:1276
 #, fuzzy
 msgid "attempt to symmetrize a non-square matrix"
 msgstr "행렬식(determinant)를 얻기 위해서는 정방행렬을 사용해야 합니다."
 
-#: dense.c:715 sparse.c:1653
+#: dense.c:720 sparse.c:1654
 msgid "attempt to get symmetric part of non-square matrix"
 msgstr ""
 
-#: dense.c:867 sparse.c:2083
+#: dense.c:872 sparse.c:2084
 msgid "attempt to get skew-symmetric part of non-square matrix"
 msgstr ""
 
-#: dense.c:1667 sparse.c:3136
+#: dense.c:1674 sparse.c:3139
 #, fuzzy, c-format
 msgid "'%s' must be %d or %d"
 msgstr "'%s'는 반드시 '%s'내에 있어야 합니다."
 
-#: dense.c:2150
+#: dense.c:2157
 #, c-format
 msgid "incorrect left cyclic shift, j (%d) < 0"
 msgstr "incorrect left cyclic shift, j (%d) < 0"
 
-#: dense.c:2153
+#: dense.c:2160
 #, c-format
 msgid "incorrect left cyclic shift, j (%d) >= k (%d)"
 msgstr "incorrect left cyclic shift, j (%d) >= k (%d)"
 
-#: dense.c:2156
+#: dense.c:2163
 #, c-format
 msgid "incorrect left cyclic shift, k (%d) > ldx (%d)"
 msgstr "incorrect left cyclic shift, k (%d) > ldx (%d)"
 
-#: dense.c:2209
+#: dense.c:2216
 #, fuzzy
 msgid "unknown error in getGivens"
 msgstr "getGivens에서 알 수 없는 에러가 발생했습니다"
 
-#: dense.c:2218 dense.c:2232 dense.c:2262
+#: dense.c:2225 dense.c:2239 dense.c:2269
 msgid "X must be a numeric (double precision) matrix"
 msgstr "X는 반드시 double precision을 가진 수치형 행렬이어야 합니다."
 
-#: dense.c:2234 dense.c:2264
+#: dense.c:2241 dense.c:2271
 msgid "y must be a numeric (double precision) matrix"
 msgstr "y는 반드시 double precision을 가진 수치형 행렬이어야 합니다."
 
-#: dense.c:2238 dense.c:2268
+#: dense.c:2245 dense.c:2275
 #, c-format
 msgid "number of rows in y (%d) does not match number of rows in X (%d)"
 msgstr "y가 가진 행의 개수 (%d)가 X가 가진 행의 개수 (%d)와 일치하지 않습니다."
 
-#: dense.c:2254
+#: dense.c:2261
 #, fuzzy, c-format
 msgid "LAPACK dposv returned error code %d"
 msgstr "다음의 에러코드가 Lapack 루틴 dposv으로부터 반환되었습니다: %d"
 
-#: dense.c:2282 dense.c:2288
+#: dense.c:2289 dense.c:2295
 #, fuzzy, c-format
 msgid "LAPACK dgels returned error code %d"
 msgstr "에러코드 %2$d는 Lapack 루틴 %1$s로부터 얻어졌습니다."
 
-#: dense.c:2307
+#: dense.c:2314
 msgid "X must be a real (numeric) matrix"
 msgstr "X는 반드시 실수(real)형 숫자를 가진 행렬이어야 합니다."
 
-#: dense.c:2310
+#: dense.c:2317
 #, fuzzy, c-format
 msgid "tol, given as %g, must be >= 0"
 msgstr "tol의 값은 1보다 작거나 같아야 하는데 %g를 가지고 있습니다."
 
-#: dense.c:2312
+#: dense.c:2319
 #, c-format
 msgid "tol, given as %g, must be <= 1"
 msgstr "tol의 값은 1보다 작거나 같아야 하는데 %g를 가지고 있습니다."
 
-#: dense.c:2341 dense.c:2349
+#: dense.c:2348 dense.c:2356
 #, fuzzy, c-format
 msgid "LAPACK dgeqrf returned error code %d"
 msgstr "dgeqrf에 첫번째 호출로부터 다음과 같은 에러코드가 반환되었습니다: %d"
 
-#: dense.c:2354 dense.c:2377
+#: dense.c:2361 dense.c:2384
 #, fuzzy, c-format
 msgid "LAPACK dtrcon returned error code %d"
 msgstr "에러코드 %d가 Lapack 루틴 dtrcon으로부터 반환되었습니다."
@@ -624,7 +624,7 @@ msgstr "정방행렬이 아닙니다."
 msgid "%s(<%s>, <%s>) failed: out of memory"
 msgstr ""
 
-#: solve.c:618
+#: solve.c:620
 #, fuzzy, c-format
 msgid "attempt to construct %s with more than %s nonzero elements"
 msgstr "행렬식(determinant)를 얻기 위해서는 정방행렬을 사용해야 합니다."

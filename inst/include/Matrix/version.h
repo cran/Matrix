@@ -5,10 +5,10 @@
 /* e.g., R_MATRIX_PACKAGE_VERSION <op> R_Version(major, minor, patch) :    */
 
 /* (version)_{10} = (major minor patch)_{256} */
-#define R_MATRIX_PACKAGE_VERSION 67334
+#define R_MATRIX_PACKAGE_VERSION 67335
 #define R_MATRIX_PACKAGE_MAJOR 1
 #define R_MATRIX_PACKAGE_MINOR 7
-#define R_MATRIX_PACKAGE_PATCH 6
+#define R_MATRIX_PACKAGE_PATCH 7
 
 #define R_MATRIX_ABI_VERSION 2
 

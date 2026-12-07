@@ -414,6 +414,7 @@ setMethod("drop", c(x = "abIndex"),
 setMethod("Summary", c(x = "abIndex"),
           function(x, ..., na.rm)
       {
+          .checkGroupGeneric("Summary", .Generic)
           switch(x@kind,
                  "rleDiff" =
              {

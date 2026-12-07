@@ -1,14 +1,15 @@
 # Translation of R-matrix to German
-# Copyright (C) 2001-2020 The R Foundation
-# This file is distributed under the same license as the matrix package.
+# Copyright (C) 2001-2026 The R Foundation
+# This file is distributed under the same license as the Matrix package.
 # Chris Leick <c.leick@vollbio.de>, 2009.
 # Detlef Steuer <steuer@hsu-hh.de>, 2012-2020.
+# Martin Maechler, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: R 4.0.0 / matrix 1.3-0\n"
 "Report-Msgid-Bugs-To: bugs.r-project.org\n"
-"POT-Creation-Date: 2024-03-15 17:22\n"
-"PO-Revision-Date: 2020-04-01 16:01+0200\n"
+"POT-Creation-Date: 2026-12-03 17:01\n"
+"PO-Revision-Date: 2026-12-03 17:48+0100\n"
 "Last-Translator: Detlef Steuer <steuer@hsu-hh.de>\n"
 "Language-Team: R-Core <r-core@r-project.org>\n"
 "Language: de\n"
@@ -17,67 +18,70 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#, fuzzy
 msgid "invalid mode \"%s\""
-msgstr "ungültiges 'mod': %s"
+msgstr "ungültiger 'Mode': \"%s\""
 
 msgid ""
 "%s(<%s>, <%s>) is not yet implemented; ask maintainer(\"%s\") to implement "
 "the missing method"
 msgstr ""
+"%s(<%s>, <%s>) ist noch nicht implementiert; maintainer(\"%s\") bitten, die "
+"fehlende Methode zu implementieren"
 
-#, fuzzy
 msgid "complex %s not yet implemented"
-msgstr "Klasse %s noch nicht implementiert"
+msgstr "komplexe(s) %s noch nicht implementiert"
 
-#, fuzzy
 msgid "cannot coerce matrix of type \"%s\" to %s"
-msgstr "'NA's können nicht in \"nsparseMatrix\" umgewandelt werden"
+msgstr "Kann Matrix nicht umwandeln vom Typ \"%s\" zu \"%s\""
 
 #, fuzzy
 msgid "non0.i() not yet implemented for class %s"
 msgstr "noch nicht implementiert für Klasse %s"
 
+#, fuzzy
+msgid "'%s' is not yet implemented in method for '%s'"
+msgstr "'%s()' ist noch nicht für Elementtyp '%s' implementiert"
+
+#, fuzzy
 msgid "%s=\"%s\" invalid for %s@uplo=\"%s\""
-msgstr ""
+msgstr "%s=\"%s\" ist ungültig für %s=\"%s\""
 
+#, fuzzy
 msgid "'%s' is not \"%1$s\", \"D%1$s\", or \"%1$s.\""
-msgstr ""
+msgstr "'%s' ist nicht \"%s\", \"%s\" oder \"%s\""
 
-#, fuzzy
 msgid "%1$s(%2$s) is undefined: '%2$s' is not positive semidefinite"
-msgstr "chol() ist undefiniert für diagonale Matrix mit negativen Einträgen"
+msgstr "%1$s(%2$s) ist undefiniert: '%2$s' ist nicht positiv semidefinit"
 
-#, fuzzy
 msgid "matrix is not square"
-msgstr "Matrix ist nicht diagonal"
+msgstr "Matrix ist nicht quadratisch (n x n)"
 
 msgid ""
-"'%1$s' is not \"%2$s1\", \"%2$s1.\", \"%3$s\", \"%3$s.\", \"%3$s1\", \"%3$s1."
-"\", or \"%4$s\""
+"'%1$s' is not \"%2$s1\", \"%2$s1.\", \"%3$s\", \"%3$s.\", \"%3$s1\", "
+"\"%3$s1.\", or \"%4$s\""
 msgstr ""
 
 #, fuzzy
 msgid "'%s' does not inherit from virtual class %s"
-msgstr "'x' muss von \"sparseVector\" geerbt sein"
+msgstr "'%s' erbt nicht von der virtuellen Klasse %s"
 
 msgid "D[i,i] is NA, i=%d"
-msgstr ""
+msgstr "D[i,i] ist NA für i=%d\""
 
 msgid "D[i,i] is negative, i=%d"
-msgstr ""
+msgstr "D[i,i] ist negativ für i=%d"
 
 msgid "'%1$s' is not formally symmetric; factorizing tcrossprod(%1$s)"
-msgstr ""
+msgstr "'%1$s' ist formal nicht symmetrisch; tcrossprod(%1$s) wird faktorisiert"
 
 msgid "unexpected %s=\"%s\" in '%s' method"
-msgstr ""
+msgstr "Unerwartetes %s=\"%s\" in '%s'-Methode"
 
 msgid "Not a valid format"
 msgstr "Kein gültiges Format"
 
 msgid "'file' must be a character string or connection"
-msgstr "'file' muss eine Zeichenkette oder Verbindung sein"
+msgstr "'file' muss eine Zeichenkette oder Verbindung (\"connection\") sein"
 
 msgid "Invalid storage type: %s"
 msgstr "Ungültiger Speichertyp: %s"
@@ -107,21 +111,19 @@ msgid "symmetry form '%s' not recognized"
 msgstr "Symmetrieform '%s' nicht erkannt"
 
 msgid "readMM(): expected %d entries but found only %d"
-msgstr ""
+msgstr "readMM(): %d Einträge erwartet aber nur %d gefunden"
 
-#, fuzzy
 msgid "readMM(): row indices 'i' are not in 1:nrow[=%d]"
-msgstr "readMM(): Zeile\t Werte 'i' sind nicht in 1:nr"
+msgstr "readMM(): Zeilenindizes 'i' sind nicht in 1:nrow[=%d]"
 
-#, fuzzy
 msgid "readMM(): column indices 'j' are not in 1:ncol[=%d]"
-msgstr "readMM(): Spalte\t Werte 'j' sind nicht in 1:nc"
+msgstr "readMM(): Spaltenindizes 'j' sind nicht in 1:ncol[=%d]"
 
 msgid "symmetry form 'skew-symmetric' not yet implemented for reading"
-msgstr "Symmetrieform 'skew-symmetric' noch nicht zum Lesen implementiert"
+msgstr "Symmetrieform 'skew-symmetric' noch nicht fürs Einlesen implementiert"
 
 msgid "symmetry form 'hermitian' not yet implemented for reading"
-msgstr "Symmetrieform 'hermitian' noch nicht zum Lesen implementiert"
+msgstr "Symmetrieform 'hermitian' noch nicht fürs Einlesen implementiert"
 
 msgid "symmetry form '%s' is not yet implemented"
 msgstr "Symmetrieform '%s' noch nicht implementiert"
@@ -138,12 +140,11 @@ msgstr "'%s()' ist noch nicht implementiert für Darstellung '%s'"
 msgid "longer object length is not a multiple of shorter object length"
 msgstr "längere Objektlänge ist kein Vielfaches der kürzeren Objektlänge"
 
-#, fuzzy
 msgid "invalid class \"%s\" in '%s' method"
-msgstr "ungültige 'col.names'-Zeichenkette: %s"
+msgstr "ungültige Klasse \"%s\" in '%s'-Methode"
 
 msgid "invalid type \"%s\" in '%s' method"
-msgstr ""
+msgstr "ungültiger Typ \"%s\" in '%s'-Methode"
 
 msgid "non-conformable matrix dimensions in %s"
 msgstr "nicht konforme Matrixdimensionen in %s"
@@ -155,11 +156,11 @@ msgid "inefficient method used for \"- e1\""
 msgstr "ineffiziente Methode für '- e1' benutzt"
 
 msgid "dim [product %d] do not match the length of object [%d]"
-msgstr "dim [produkt %d] passt nicht zur Länge des Objekts [%d]"
+msgstr "dim [Produkt %d] passt nicht zur Länge des Objekts [%d]"
 
 msgid "internal bug in \"Compare\" method (Cmp.Mat.atomic); please report"
 msgstr ""
-"interner Fehler in der \"Compare\"-Methode (Cmp.Mat.atomic). Bitte berichten"
+"interner Fehler in der \"Compare\"-Methode (Cmp.Mat.atomic). Bitte melden"
 
 msgid "Cmp.Mat.atomic() should not be called for diagonalMatrix"
 msgstr "Cmp.Mat.atomic() sollte nicht für diagonalMatrix aufgerufen werden"
@@ -174,11 +175,11 @@ msgid "length of 2nd arg does not match dimension of first"
 msgstr "Länge des zweiten Arguments passt nicht zur Dimension des ersten"
 
 msgid "length of 1st arg does not match dimension of 2nd"
-msgstr "Länge des ersten arg passt nicht zur Dimension des zweiten"
+msgstr "Länge des ersten Arguments passt nicht zur Dimension des zweiten"
 
 msgid "internal bug in \"Logic\" method (Logic.Mat.atomic); please report"
 msgstr ""
-"interner Fehler in der \"Logic\"-Methode (.Logic.Mat.atomic). Bitte berichten"
+"interner Fehler in der \"Logic\"-Methode (.Logic.Mat.atomic). Bitte melden"
 
 msgid "Logic.Mat.atomic() should not be called for diagonalMatrix"
 msgstr "Logic.mat.atomic() sollte für diagonalMatrix nicht aufgerufen werden"
@@ -186,16 +187,14 @@ msgstr "Logic.mat.atomic() sollte für diagonalMatrix nicht aufgerufen werden"
 msgid "vector too long in Matrix - vector operation"
 msgstr "Vektor zu lang in der Matrix - Vektor Operation"
 
+#, fuzzy
 msgid ""
 "longer object length\n"
 "\tis not a multiple of shorter object length"
-msgstr ""
-"längere Objektlänge\n"
-"\tist kein Vielfaches der kürzeren Objektlänge"
+msgstr "längere Objektlänge ist kein Vielfaches der kürzeren Objektlänge"
 
-#, fuzzy
 msgid "invalid class \"%s\" object in '%s' method"
-msgstr "ungültige 'col.names'-Zeichenkette: %s"
+msgstr "ungültiges Objekt der Klasse \"%s\" in einer '%s'-Methode"
 
 msgid "intermediate 'r' is of type %s"
 msgstr "Zwischenergebnis 'r' ist vom Typ %s"
@@ -204,10 +203,11 @@ msgid "not yet implemented .. please report"
 msgstr "noch nicht implementiert ... bitte melden"
 
 msgid "'%s' has non-finite values"
-msgstr ""
+msgstr "'%s' enthält nicht-endliche Werte"
 
+#, fuzzy
 msgid "'%1$s' is not \"%2$s\", \"%3$s\", or \"%2$s.\""
-msgstr ""
+msgstr "'%1$s' ist nicht \"%2$s\", \"%3$s\", oder \"%2$s.\""
 
 msgid "'force' must be (coercable to) TRUE or FALSE"
 msgstr "'force' muss (umwandelbar nach) TRUE oder FALSE sein"
@@ -260,41 +260,38 @@ msgstr "<abIndex> --> <seqMat> ist noch nicht implementiert"
 msgid "<seqMat>  -->  <abIndex>  is not yet implemented"
 msgstr "<seqMat> --> <abIndex> ist noch nicht implementiert"
 
-#, fuzzy
 msgid "only square matrices can be used as graph incidence matrices"
 msgstr ""
 "nur quadratische Matrizen können als Inzidenzmatrizen für Graphen benutzt "
 "werden"
 
-#, fuzzy
 msgid "matrix is not symmetric; consider forceSymmetric(.) or symmpart(.)"
-msgstr ""
-"keine symmetrische Matrix. Erwägen Sie forceSymmetric() oder symmpart()"
+msgstr "keine symmetrische Matrix. Erwägen Sie forceSymmetric(.) oder symmpart(.)"
 
-#, fuzzy
 msgid "matrix is not triangular; consider triu(.) or tril(.)"
-msgstr "die Matrix ist nicht dreieckig"
+msgstr "die Matrix ist nicht dreieckig; evtl. triu(.) oder tril(.) verwenden"
 
 msgid "matrix is not diagonal; consider Diagonal(x=diag(.))"
-msgstr ""
+msgstr "Matrix ist nicht diagonal; evtl. Diagonal(x=diag(.)) verwenden"
 
-#, fuzzy
 msgid "invalid type \"%s\" in '%s'"
-msgstr "ungültiger 'type'"
+msgstr "ungültiger Typ \"%s\" in '%s'"
 
-#, fuzzy
 msgid "invalid %s=\"%s\" to '%s'"
-msgstr "Ungültiger Speichertyp: %s"
+msgstr "Ungültiges %s=\"%s\" zu '%s' (umwandeln)"
 
 msgid "dimensions cannot exceed %s"
-msgstr ""
+msgstr "Dimensionen können %s nicht überschreiten"
+
+msgid "invalid class \"%s\" in '%s'"
+msgstr "ungültige Klasse \"%s\" in '%s'"
 
 #, fuzzy
-msgid "invalid class \"%s\" in '%s'"
-msgstr "ungültige 'col.names'-Zeichenkette: %s"
-
 msgid "%s length cannot exceed %s"
-msgstr ""
+msgstr "Die Länge von %s darf %s nicht überschreiten"
+
+msgid "coercion from \"%s\" to \"%s\" is not defined"
+msgstr "Umwandlung von \"%s\" nach \"%s\" ist nicht definiert"
 
 msgid "'A' must be a square matrix"
 msgstr "'A' muss eine quadratische Matrix sein"
@@ -309,25 +306,24 @@ msgid "not converged in %d iterations"
 msgstr "nicht konvergiert in %d Iterationsschritten"
 
 msgid "hit a cycle (1) -- stop iterations"
-msgstr "auf einen Zyklus getroffen (1) – Iterationen stoppen"
+msgstr "auf einen Zyklus getroffen (1)  Iterationen stoppen"
 
 msgid "hit a cycle (2) -- stop iterations"
-msgstr "auf einen Zyklus getroffen (2) – Iterationen stoppen"
+msgstr "auf einen Zyklus getroffen (2)  Iterationen stoppen"
 
 msgid "not enough new vecs -- stop iterations"
-msgstr "nicht genügend neue Vektoren – Iterationen stoppen"
+msgstr "nicht genügend neue Vektoren -- Iterationen stoppen"
 
 msgid "invalid 'data'"
 msgstr "ungültiges 'data'"
 
-#, fuzzy
 msgid "'nrow', 'ncol', 'byrow' disregarded for [mM]atrix 'data'"
-msgstr "'nrow', 'ncol', etc werden nicht für Matrix 'data' berücksichtigt"
+msgstr ""
+"'nrow', 'ncol', 'byrow' werden nicht berücksichtigt für [mM]atrix 'data'"
 
 msgid "data is too long"
-msgstr ""
+msgstr "Daten sind zu lange"
 
-#, fuzzy
 msgid "exactly one of 'i', 'j', and 'p' must be missing from call"
 msgstr "exakt eins von 'i', 'j' oder 'p' muss im Aufruf fehlen"
 
@@ -335,38 +331,38 @@ msgid ""
 "use Diagonal() to construct diagonal (symmetric && triangular) sparse "
 "matrices"
 msgstr ""
+"Benütze Diagonal() um diagonale (symmetrische && dreieckige) dünn besetzte "
+"Matrizen zu konstruieren"
 
 msgid "'giveCsparse' is deprecated; using 'repr' instead"
-msgstr ""
+msgstr "'giveCsparse' ist veraltet; stattdessen 'repr' verwendet"
 
 msgid "'giveCsparse' is deprecated; setting repr=\"T\" for you"
-msgstr ""
+msgstr "'giveCsparse' ist veraltet; setzen repr=\\\"T\\\" für Sie"
 
-#, fuzzy
 msgid "'p' must be a nondecreasing vector c(0, ...)"
-msgstr "'p' muss ein nicht abnehmender Vektor (0, ...) sein"
+msgstr "'p' muss ein nicht abnehmender Vektor c(0, ...) sein"
 
 msgid "dimensions cannot exceed 2^31-1"
-msgstr ""
+msgstr "Dimensionen können 2^31-1 nicht übersteigen"
 
 msgid "'i' and 'j' must not contain NA"
-msgstr ""
+msgstr "'i' and 'j' dürfen keine NAs enthalten"
 
 msgid "'i' and 'j' must be"
-msgstr ""
+msgstr "'i' und 'j' sind zwingend"
 
 msgid "positive"
-msgstr ""
+msgstr "positiv(e)"
 
 msgid "non-negative"
-msgstr ""
+msgstr "nicht negativ(e)"
 
-#, fuzzy
 msgid "invalid 'dims'"
-msgstr "ungültiges 'data'"
+msgstr "ungültiges 'dims"
 
 msgid "'dims' must contain all (i,j) pairs"
-msgstr ""
+msgstr "'dims' muss alle (i,j) Paare enthalten"
 
 msgid "symmetric matrix must be square"
 msgstr "symmetrische Matrix muss quadratisch sein"
@@ -380,57 +376,55 @@ msgstr ""
 msgid "length(i)"
 msgstr ""
 
-#, fuzzy
 msgid "is not an integer multiple of length(x)"
-msgstr "length(i) ist kein Vielfaches von length(x)"
+msgstr "ist kein Vielfaches von length(x)"
 
 msgid "length(x) must not exceed"
-msgstr ""
+msgstr "length(x) muss nicht größer sein als"
 
 msgid "invalid 'repr'; must be \"C\", \"R\", or \"T\""
-msgstr ""
+msgstr "ungültiges 'repr'; muss \"C\", \"R\", oder \"T\" sein"
 
-#, fuzzy
 msgid "'n' must be a non-negative integer"
-msgstr "Länge muss eine nicht negative Zahl sein"
+msgstr "'n' muss eine nicht negative Ganzzahl sein"
 
 msgid "'x' has unsupported class \"%s\""
-msgstr ""
+msgstr "'x' hat Klasse \"%s\", welche nicht unterstützt wird"
 
 msgid "'x' has unsupported type \"%s\""
-msgstr ""
+msgstr "'x' hat Typ \"%s\", der nicht unterstützt wird"
 
 msgid "attempt to recycle 'x' of length 0 to length 'n' (n > 0)"
-msgstr ""
+msgstr "Versuch 'x' der Länge 0 auf Länge 'n' (n > 0) zu rezyklieren"
 
 msgid "'shape' must be one of \"g\", \"t\", \"s\""
-msgstr ""
+msgstr "'shape' muss \"g\", \"t\", oder \"s\" sein"
 
 msgid "'kind' must be one of \"d\", \"l\", \"n\""
-msgstr ""
+msgstr "'kind' muss eines von \"d\", \"l\", oder \"n\" sein"
 
 msgid "mismatch between typeof(x)=\"%s\" and kind=\"%s\"; using kind=\"%s\""
 msgstr ""
+"Nicht zusammen passende typeof(x)=\"%s\" und kind=\"%s\"; verwendet "
+"kind=\"%s\""
 
-#, fuzzy
 msgid "'cols' must be numeric"
-msgstr "'ncol' muss >= 0 sein"
+msgstr "'cols' muss numerisch sein"
 
 msgid "'cols' has elements not in seq(0, length.out = n)"
-msgstr ""
+msgstr "'cols' hat Elemente ausserhalb von seq(0, length.out = n)"
 
 msgid "'uplo' must be \"U\" or \"L\""
-msgstr ""
+msgstr "'uplo' muss \"U\" oder \"L\" sein"
 
-#, fuzzy
 msgid "'lst' must be a list"
-msgstr "'ncol' muss >= 0 sein"
+msgstr "'lst' muss eine Liste sein"
 
 msgid "'giveCsparse' has been deprecated; setting 'repr = \"T\"' for you"
-msgstr ""
+msgstr "'giveCsparse' ist veraltet; setzen 'repr = \"T\"' für Sie"
 
 msgid "'giveCsparse' has been deprecated; will use 'repr' instead"
-msgstr ""
+msgstr "'giveCsparse' ist veraltet; verwenden 'repr' stattdessen"
 
 msgid "'diagonals' matrix must have %d columns (= length(k) )"
 msgstr "'diagonals'-Matrix muss %d Spalten haben (= length(k) )"
@@ -454,10 +448,10 @@ msgstr ""
 "die  %d-te (Unter)-Diagonale (k = %d) ist zu kurz und wird mit NA aufgefüllt"
 
 msgid "invalid 'repr'; must be \"C\", \"T\", or \"R\""
-msgstr ""
+msgstr "Ungültiges 'repr'; muss \"C\", \"T\", oder \"R\" sein"
 
 msgid "'x' must inherit from \"sparseVector\""
-msgstr "'x' muss von \"sparseVector\" geerbt sein"
+msgstr "'x' muss von \"sparseVector\" erben"
 
 msgid "'ncol' must be >= 0"
 msgstr "'ncol' muss >= 0 sein"
@@ -484,189 +478,168 @@ msgstr "'nrow' ist kein Faktor von length(x)"
 msgid "Class %s is not yet implemented"
 msgstr "Klasse %s noch nicht implementiert"
 
-#, fuzzy
 msgid "'%s' and '%s' must be positive integers"
-msgstr "Länge muss eine nicht negative Zahl sein"
+msgstr "'%s' und '%s' müssen positive natürliche Zahlen sein"
 
-#, fuzzy
 msgid "matrix is not symmetric or triangular"
-msgstr "'x' ist weder symmetrisch noch in Dreiecksform"
+msgstr "Matrix ist weder symmetrisch noch in Dreiecksform"
 
-#, fuzzy
 msgid "matrix is not symmetric"
-msgstr "die Matrix ist nicht dreieckig"
+msgstr "Matrix ist nicht symmetrisch"
 
-#, fuzzy
 msgid "matrix is not triangular"
-msgstr "'x' ist weder symmetrisch noch in Dreiecksform"
+msgstr "Matrix ist nicht in Dreiecksform"
 
 msgid ""
 "the default value of argument '%s' of method '%s(<%s>, <%s>)' may change "
 "from %s to %s as soon as the next release of Matrix; set '%s' when "
 "programming"
 msgstr ""
+"Der Default Wert von Argument '%s' für die Methode '%s(<%s>, <%s>)' kann\n"
+"sich ändern von %s zu %s, schon im nächsten Release von Matrix; setze '%s'\n"
+"beim Programmieren"
 
 msgid "determinant of non-square matrix is undefined"
-msgstr ""
+msgstr "Determinante einer nicht-quadratischen Matrix ist undefiniert"
 
 msgid "replacement diagonal has wrong length"
-msgstr ""
+msgstr "Die neu zu setzende Diagonale hat die falsche Länge"
 
 msgid "replacement diagonal has incompatible type \"%s\""
-msgstr ""
+msgstr "Die neu zu setzende Diagonale hat den nicht kompatiblen Typ \"%s\""
 
 msgid "assigned dimensions are not of type \"%s\" or \"%s\""
-msgstr ""
+msgstr "Zugewiesene Dimensionen sind nicht vom Typ \"%s\" oder \"%s\""
 
 msgid "assigned dimensions do not have length %d"
-msgstr ""
+msgstr "Zugewiesene Dimensionen haben nicht die Länge %d"
 
 msgid "assigned dimensions are NA"
-msgstr ""
+msgstr "Zugewiesene Dimensionen sind NA"
 
 msgid "assigned dimensions are negative"
-msgstr ""
+msgstr "Zugewiesene Dimensionen sind negativ"
 
 msgid "assigned dimensions exceed %s"
-msgstr ""
+msgstr "Zugewiesene Dimensionen übersteigen %s<"
 
-#, fuzzy
 msgid "assigned dimensions [product %.0f] do not match object length [%.0f]"
-msgstr "dim [produkt %d] passt nicht zur Länge des Objekts [%d]"
+msgstr "Zugewiesene Dimensionen [Produkt %.0f] passen nicht zur Länge des Objekts [%.0f]"
 
 msgid "'lwd' must be NULL or non-negative numeric"
 msgstr "'lwd' muss NULL oder nicht negativ numerisch sein"
 
-#, fuzzy
 msgid "%s(<%s>) is not yet implemented"
-msgstr "Klasse %s noch nicht implementiert"
+msgstr "%s(<%s>) ist noch nicht implementiert"
 
 msgid "'%s' is not of type \"%s\" or \"%s\""
-msgstr ""
+msgstr "'%s' ist nicht vom Typ \"%s\" oder \"%s\""
 
 msgid "'%s' contains NA"
-msgstr ""
+msgstr "'%s' enthält NA"
 
 msgid "'%s' has elements less than %d"
-msgstr ""
+msgstr "'%s' hat Elemente kleiner als %d"
 
-#, fuzzy
 msgid "'%s' is not a non-negative number"
-msgstr "Länge muss eine nicht negative Zahl sein"
+msgstr "'%s' ist nicht eine nicht-negative Zahl"
 
 msgid "'%s' has elements exceeding '%s'"
-msgstr ""
+msgstr "'%s' hat Elemente die '%s' übersteigen"
 
 msgid "'%s' is not %d or %d"
-msgstr ""
+msgstr "'%s' ist weder %d noch %d"
 
-#, fuzzy
 msgid "'%s' is not a permutation of seq_len(%s)"
-msgstr "'ncol' ist kein Faktor von length(x)"
+msgstr "'%s' ist keine Permutation von seq_len(%s)"
 
-#, fuzzy
 msgid "matrix must have exactly one entry in each row or column"
-msgstr "muss genau einen Nicht-Null-Eintrag pro Zeile haben"
+msgstr "Matrix muss genau einen Eintrag in jeder Zeile oder Spalte haben"
 
-#, fuzzy
 msgid "attempt to coerce non-square matrix to %s"
-msgstr ""
-"nicht symmetrische \"dgTMatrix\" kann nicht in \"dsCMatrix\" Klasse "
-"umgewandelt werden"
+msgstr "Versuch, eine nicht-quadratische Matrix in %s umzuwandeln ('coerce')"
 
-#, fuzzy
 msgid "matrix must have exactly one entry in each row and column"
-msgstr "muss genau einen Nicht-Null-Eintrag pro Zeile haben"
+msgstr "Matrix muss genau einen Eintrag in jeder Zeile und Spalte haben"
 
-#, fuzzy
 msgid "'%s' via sparse -> dense coercion"
-msgstr "rcond(.) über Umwandlung dünn besetzt -> dicht besetzt"
+msgstr "'%s' via Umwandlung dünn besetzt -> dicht"
 
-#, fuzzy
 msgid "invalid %s=\"%s\""
-msgstr "ungültige nargs()= %d"
+msgstr "ungültige %s=\"%s\""
 
 msgid "norm"
-msgstr ""
+msgstr "Norm"
 
-#, fuzzy
 msgid "'%s' method must use default %s=\"%s\""
-msgstr "kronecker-Methode muss Standard 'FUN' benutzen"
+msgstr "'%s'-Methode muss Standard-%s=\"%s\" benutzen"
 
-#, fuzzy
 msgid "number of nonzero entries cannot exceed %s"
-msgstr "Anzahl der Zeilen ist nicht kompatibel für %s"
+msgstr "Anzahl der nicht-Null Einträge kann %s nicht übersteigen"
 
 msgid "'%1$s' is not \"%2$s1\", \"%2$s1.\", \"%3$s\", or \"%4$s\""
-msgstr ""
+msgstr "'%1$s' ist nicht \"%2$s1\", \"%2$s1.\", \"%3$s\" oder \"%4$s\""
 
-msgid ""
-"'%1$s' is not \"%2$s1\", \"%2$s1.\", \"%2$s2\", \"%2$s2.\", \"%3$s\", or "
-"\"%4$s\""
-msgstr ""
+msgid "'%1$s' is not \"%2$s1\", \"%2$s1.\", \"%2$s2\", \"%2$s2.\", \"%3$s\", or \"%4$s\""
+msgstr "'%1$s' ist weder \"%2$s1\", \"%2$s1.\", \"%2$s2\", \"%2$s2.\", \"%3$s\" noch \"%4$s\""
 
 msgid "non-conformable arguments"
-msgstr "nicht passende Argumente"
+msgstr "nicht konforme Argumente"
 
-#, fuzzy
 msgid "model frame and formula mismatch in sparse.model.matrix()"
-msgstr "Model-Frame und Formel passen nicht zusammen in model.matrix()"
+msgstr "Model-Frame und Formel passen nicht zusammen in sparse.model.matrix()"
 
-#, fuzzy
 msgid "non-list contrasts argument ignored"
-msgstr "unzulässiges 'contrasts.arg' Argument"
+msgstr "'contrasts' Argument wird ignoriert, weil es keine Liste ist"
 
-#, fuzzy
 msgid "'contrasts.arg' argument must be named"
-msgstr "unzulässiges 'contrasts.arg' Argument"
+msgstr "'contrasts.arg' Argument muss mit Namen versehen sein"
 
 msgid "variable '%s' is absent, its contrast will be ignored"
-msgstr "Variable '%s' fehlt, ihr Kontrast wird irgnoriert"
+msgstr "Variable '%s' fehlt, ihr Kontrast wird ignoriert"
 
 msgid "Matrix seems negative semi-definite"
 msgstr "Matrix scheint negativ semidefinit zu sein"
 
 msgid "'nearPD()' did not converge in %d iterations"
-msgstr "nearPD() ist nicht in %d Iterationen konvergiert"
+msgstr "'nearPD()' hat nicht konvergiert in %d Iterationen"
 
-#, fuzzy
 msgid "'cl' is not a character string"
-msgstr "'V' ist keine *quadratische* Matrix"
+msgstr "'cl' ist keine Zeichenkette"
 
 msgid ""
 "not a positive definite matrix (and positive semidefiniteness is not checked)"
 msgstr ""
+"Nicht eine positiv definite Matrix (und positive Semidefinitheit nicht "
+"untersucht)"
 
-#, fuzzy
 msgid "'%s' is not a square numeric matrix"
-msgstr "'V' ist keine *quadratische* Matrix"
+msgstr "'%s' ist keine quadratische numerische Matrix"
 
-#, fuzzy
 msgid ""
 "diag(%s) has non-positive or non-finite entries; finite result is doubtful"
 msgstr ""
-"diag(.) hatte 0 oder NA Einträge. Nicht-endliches Ergebnis ist zweifelhaft"
+"diag(%s) hat nicht-positive bzw nicht-endliche Einträge. Ein endliches "
+"Ergebnis ist zweifelhaft"
 
 msgid ""
 "matrix is structurally rank deficient; using augmented matrix with "
 "additional %d row(s) of zeros"
 msgstr ""
+"\"Matrix ist strukturell Rang-defizient; verwenden vergrößerte Matrix mit "
+"zusätzlichen %d Zeile(n) von Nullen"
 
-msgid ""
-"'%1$s' is not \"%2$s1\", \"%2$s1.\", \"%2$s2\", \"%2$s2.\", \"%3$s\", "
-"\"%3$s1\", \"%4$s\", or \"%4$s1\""
-msgstr ""
+msgid "'%1$s' is not \"%2$s1\", \"%2$s1.\", \"%2$s2\", \"%2$s2.\", \"%3$s\", \"%3$s1\", \"%4$s\", or \"%4$s1\""
+msgstr "'%1$s' ist weder \"%2$s1\", \"%2$s1.\", \"%2$s2\", \"%2$s2.\", \"%3$s\", \"%3$s1\", \"%4$s\", noch \"%4$s1\""
 
-#, fuzzy
 msgid "'%s' has the wrong length"
-msgstr "RHS 'b' hat falsche Länge"
+msgstr "'%s' hat falsche Länge"
 
-#, fuzzy
 msgid "invalid '%s': not in %d:%d"
-msgstr "ungültige 'col.names'-Zeichenkette: %s"
+msgstr "ungültiges '%s': nicht in %d:%d"
 
 msgid "need greater '%s' as pivoting occurred"
-msgstr ""
+msgstr "Brauche größere(s) '%s' da \"pivoting\" geschah"
 
 msgid "qr2rankMatrix(.): QR with only %d out of %d finite diag(R) entries"
 msgstr ""
@@ -682,9 +655,8 @@ msgstr ""
 msgid "rankMatrix(x, method='qr'): computing t(x) as nrow(x) < ncol(x)"
 msgstr "rankMatrix(x, method='qr'): t(x) berechnet, da nrow(x) < ncol(x)"
 
-#, fuzzy
 msgid "[[ suppressing %d column name%s %s ... ]]"
-msgstr "[[ unterdrücke %d Spaltennamen %s  ...]]"
+msgstr "[[ unterdrücke %d Spaltenname%s %s ... ]]"
 
 msgid "invalid 'col.names' string: %s"
 msgstr "ungültige 'col.names'-Zeichenkette: %s"
@@ -695,9 +667,8 @@ msgstr "uniDiag=TRUE, aber nicht alle Diagonaleinträge sind 1"
 msgid "uniDiag=TRUE, not all entries in diagonal coded as 1"
 msgstr "uniDiag=TRUE, aber nicht alle Einträge der Diagonalen als 1 kodiert"
 
-#, fuzzy
 msgid "in show(); maybe adjust options(max.print=, width=)"
-msgstr "in show(); evtl. 'options(max.print= *, width= *)' anpassen"
+msgstr "in show(); vielleicht 'options(max.print=, width=)' anpassen"
 
 msgid "suppressing %d columns and %d rows"
 msgstr "%d Spalten und %d Zeilen werden unterdrückt"
@@ -709,32 +680,31 @@ msgid "suppressing %d columns"
 msgstr "%d Spalten werden unterdrückt"
 
 msgid "logic programming error in printSpMatrix2(), please report"
-msgstr "logischer Programmierfehler in printSpMatrix2(), bitte berichten"
+msgstr "logischer Programmierfehler in printSpMatrix2(), bitte melden"
 
-#, fuzzy
 msgid "'%s' is not square"
-msgstr "'V' ist keine quadratische Matrix"
+msgstr "'%s' ist keine quadratische Matrix"
 
 msgid "dimensions of '%s' and '%s' are inconsistent"
-msgstr ""
+msgstr "Dimensionen von '%s' und '%s' sind nicht konsistent"
 
 msgid "'%1$s' is computationally singular, rcond(%1$s)=%2$g"
-msgstr ""
+msgstr "'%1$s' ist computationell singulär, rcond(%1$s)=%2$g"
 
 msgid "'%s' is computationally singular, min(d)/max(d)=%g, d=abs(diag(U))"
-msgstr ""
+msgstr "'%s' ist computationell singulär, min(d)/max(d)=%g, d=abs(diag(U))"
 
 msgid "matrix is exactly singular, D[i,i]=0, i=%d"
-msgstr ""
+msgstr "Matrix ist exakt singulär, D[i,i]=0, i=%d"
 
 msgid "matrix is exactly singular, J[,j]=0, j=%d"
-msgstr ""
+msgstr "Matrix ist exakt singulär, J[,j]=0, j=%d"
 
 msgid "matrix exactly singular, J[i,]=0, i=%d"
-msgstr ""
+msgstr "Matrix ist exakt singulär, J[i,]=0, i=%d"
 
 msgid "cannot coerce from %s to %s"
-msgstr ""
+msgstr "Kann nicht umwandeln ('coerce') von %s nach %s"
 
 msgid "a sparseMatrix should rarely be centered: will not be sparse anymore"
 msgstr ""
@@ -747,23 +717,20 @@ msgstr "Länge von 'center' muss der Spaltenzahl von 'x' entsprechen"
 msgid "length of 'scale' must equal the number of columns of 'x'"
 msgstr "Länge von 'scale' muss der Spaltenzahl von 'x' entsprechen"
 
-#, fuzzy
 msgid "invalid subassignment value class \"%s\""
-msgstr "ungültige Klasse: %s"
+msgstr "ungültige Klasse für 'subassignment' Wert \"%s\""
 
-#, fuzzy
 msgid "invalid subassignment value type \"%s\""
-msgstr "Ungültiger Speichertyp: %s"
+msgstr "Ungültiger 'subassignment' Typ \"%s\""
 
 msgid "missing subassignment value"
-msgstr ""
+msgstr "Fehlender 'subassignment' Wert"
 
-#, fuzzy
 msgid "incorrect number of dimensions"
-msgstr "inkompatible Matrixdimensionen"
+msgstr "inkorrekte Anzahl Dimensionen"
 
 msgid "replacement has length zero"
-msgstr ""
+msgstr "Ersatzwert hat Länge null"
 
 msgid "number of items to replace is not a multiple of replacement length"
 msgstr ""
@@ -784,7 +751,7 @@ msgid ".M.repl.i.2col(): drop 'matrix' case ..."
 msgstr ".M.repl.i.2col(): 'matrix'-Fall weglassen ..."
 
 msgid "negative values are not allowed in a matrix subscript"
-msgstr "negative Werte sind in einer Matrix-Subskript nicht erlaubt"
+msgstr "negative Werte sind in einem Matrix-Subskript nicht erlaubt"
 
 msgid "NAs are not allowed in subscripted assignments"
 msgstr "NAs sind in indexierten Anweisungen nicht erlaubt"
@@ -815,14 +782,14 @@ msgid "i1[1] == 0 ==> C-level verbosity will not happen!"
 msgstr "i1[1] == 0 ==> C-Ebene wird nicht detailliert sein!"
 
 msgid "using\t \"old code\" part in  Csparse subassignment"
-msgstr "benutzt wird\t 'alter Kode'-Teil in Csparse-Unterzuweisung"
+msgstr "benutzt wird 'alter Kode'-Teil in Csparse-Unterzuweisung"
 
 msgid ""
 "using\"old code\" part in Csparse subassignment\n"
 " >>> please report to Matrix-authors@r-project.org"
 msgstr ""
 "benutzt wird 'alter Kode'-Teil in Csparse-Unterzuweisung\n"
-" >>> bitte an Matrix-authors@r-project.org berichten"
+" >>> bitte an Matrix-authors@r-project.org melden"
 
 msgid "you cannot mix negative and positive indices"
 msgstr "Sie können positive und negative Indizes nicht mischen"
@@ -831,8 +798,7 @@ msgid "index larger than maximal %d"
 msgstr "Index größer als maximales %d"
 
 msgid "'NA' indices are not (yet?) supported for sparse Matrices"
-msgstr ""
-"'NA'-Indizes werden (noch?) nicht für dünn besetzte Matrizen unterstützt"
+msgstr "'NA'-Indizes werden (noch?) nicht für dünn besetzte Matrizen unterstützt"
 
 msgid "logical subscript too long (%d, should be %d)"
 msgstr "logisches Subskript zu lang (%d, sollte %d sein)"
@@ -893,60 +859,130 @@ msgstr ""
 
 #, fuzzy
 msgid "invalid subscript class \"%s\""
-msgstr "ungültige Klasse: %s"
+msgstr "ungültige Klasse für Indizierung: \"%s\""
 
-#, fuzzy
 msgid "invalid subscript type \"%s\""
-msgstr "Ungültiger Speichertyp: %s"
+msgstr "Ungültiger Typ für Indizierung: %s"
 
 msgid "recycled %s would have maximal index exceeding %s"
-msgstr ""
+msgstr "Rezykliertes %s würde mit maximalem Index %s überschreiten"
 
 msgid "subscripts exceeding %s replaced with NA"
-msgstr ""
+msgstr "Indizes, welche %s überschreiten, mit NA ersetzt"
 
 msgid "subscript out of bounds"
 msgstr ""
 
-#, fuzzy
 msgid "logical subscript too long"
-msgstr "logisches Subskript zu lang (%d, sollte %d sein)"
+msgstr "logischer Index zu lang"
 
 msgid "only zeros may be mixed with negative subscripts"
-msgstr ""
+msgstr "Nur Null darf mit negativen Indizes zusammen verwendet werden"
 
 msgid "trimmed means are not defined for complex data"
-msgstr ""
+msgstr "Gestutztes Mittel ist nicht definiert für komplexe Daten"
 
 msgid "first element used of '%s' argument"
-msgstr ""
+msgstr "Erstes Element von Argument '%s' verwendet"
 
-#, fuzzy
 msgid "invalid '%s' argument"
-msgstr "ungültiges 'data'"
+msgstr "ungültiges '%s' Argument"
 
-#, fuzzy
 msgid "should never happen ..."
-msgstr "Sollte niemals vorkommen. Bitte berichten."
+msgstr "Sollte niemals vorkommen. Bitte melden!"
 
 msgid "'%s' is deprecated; using '%s' instead"
-msgstr ""
+msgstr "'%s' ist veraltet; verwende '%s' stattdessen"
 
+#, fuzzy
 msgid "'%s' is deprecated; setting %s=\"%s\""
-msgstr ""
+msgstr "'%s' ist veraltet; wir setzen %s=\"%s\""
 
 msgid "'%s' has length 0 but '%s' does not"
-msgstr ""
+msgstr "'%s' hat Länge 0, aber '%s' nicht"
 
-#, fuzzy
 msgid "attempt to coerce matrix with NA to %s"
+msgstr "Matrix mit NA kann nicht nach %s umgewandelt werden"
+
+msgid "Notify maintainer(\"Matrix\") of your need for sort.if.needed=TRUE."
 msgstr ""
-"nicht symmetrische \"dgTMatrix\" kann nicht in \"dsCMatrix\" Klasse "
-"umgewandelt werden"
+"Benachrichtigen Sie maintainer(\"Matrix\") darüber, dass Sie\n"
+"sort.if.needed=TRUE benötigen"
+
+msgid ""
+"A safer, allocating replacement for that usage may be provided upon request."
+msgstr ""
+"Eine sicherere, Speicher alloziernde Ersetzung kann allenfalls auf Verlangen\n"
+"implementiert werden"
+
+msgid "invalid 'Class2'"
+msgstr "ungültige 'Class2"
+
+#~ msgid "'%s' not implemented for class \"%s\""
+#~ msgstr "'%s' noch nicht implementiert für Klasse %s"
+
+#~ msgid "matrix is not Hermitian"
+#~ msgstr "Matrix ist nicht Hermitisch"
+
+#~ msgid "invalid 'typ'"
+#~ msgstr "ungültiger 'Typ"
+
+#~ msgid "not yet implemented .Generic=\"%s\""
+#~ msgstr "noch nicht implementiertes .Generic=\"%s\""
+
+#~ msgid "matrix is not positive semidefinite"
+#~ msgstr "Matrix ist nicht positiv semidefinit"
+
+#~ msgid "matrix is not symmetric (both trans); consider forceSymmetric(.)"
+#~ msgstr ""
+#~ "keine symmetrische Matrix (für beide trans). Erwägen Sie forceSymmetric(.)"
+
+#~ msgid "matrix is not symmetric (dimnames); consider forceSymmetric(.)"
+#~ msgstr "keine symmetrische Matrix (dimnames). Erwägen Sie forceSymmetric(.)"
 
 #, fuzzy
-msgid "invalid 'Class2'"
-msgstr "ungültiges 'data'"
+#~ msgid "%s=\"%s\" is invalid"
+#~ msgstr "%s=\"%s\" ist ungültig für %s@uplo=\"%s\""
+
+#, fuzzy
+#~ msgid "matrix is not symmetric (trans = \"%s\") or triangular"
+#~ msgstr "Matrix ist weder symmetrisch noch in Dreiecksform"
+
+#~ msgid "matrix is not positive definite"
+#~ msgstr "Matrix ist nicht positiv definit"
+
+#~ msgid "matrix is not numeric"
+#~ msgstr "Matrix ist nicht numerisch"
+
+#~ msgid "assigned length is not of type \"%s\" or \"%s\""
+#~ msgstr "Zugewiesene Länge ist nicht vom Typ \"%s\" oder \"%s\""
+
+#~ msgid "assigned length does not have length %d"
+#~ msgstr "Zugewiesene Länge hat nicht die Länge %d"
+
+#~ msgid "assigned length is NA"
+#~ msgstr "Zugewiesene Länge ist NA"
+
+#~ msgid "assigned length is negative"
+#~ msgstr "Zugewiesene Länge ist negativ"
+
+#~ msgid "assigned length exceeds %.0f"
+#~ msgstr "Zugewiesene Länge übersteigt %.0f<"
+
+#~ msgid ""
+#~ "'%s' is not \"%s\", \"%s\", \"%s\", \"%s\", \"%s\", \"%s\", or \"%s\""
+#~ msgstr ""
+#~ "'%s' ist weder \"%s\", \"%s\", \"%s\", \"%s\", \"%s\", \"%s\" noch \"%s\""
+
+#~ msgid "D[j,j] is NaN or negative, j=%d"
+#~ msgstr "D[j,j] ist NaN oder negativ für j=%d"
+
+#~ msgid "invalid '%s'"
+#~ msgstr "ungültiges '%s'"
+
+#, fuzzy
+#~ msgid "NA subscripts are invalid in subassignment"
+#~ msgstr "NAs sind in indexierten Anweisungen nicht erlaubt"
 
 #~ msgid "qr2rankMatrix(.): QR has negative diag(R) entries"
 #~ msgstr "qr2rankMatrix(.): QR enthält negative diag(R) Werte"
@@ -1146,8 +1182,8 @@ msgstr "ungültiges 'data'"
 
 #~ msgid "trimmed mean of 'sparseVector' -- suboptimally using as.numeric(.)"
 #~ msgstr ""
-#~ "getrimmter Mittelwert von 'sparseVector' – suboptimalerweise wird as."
-#~ "numeric(.) benutzt"
+#~ "getrimmter Mittelwert von 'sparseVector' – suboptimalerweise wird "
+#~ "as.numeric(.) benutzt"
 
 #~ msgid "invalid dimnames given for %s object"
 #~ msgstr "ungültige dimnames für %s Objekt gegeben"
@@ -1189,8 +1225,8 @@ msgstr "ungültiges 'data'"
 #~ msgid ""
 #~ "nargs() = %d.  Extraneous illegal arguments inside '[ .. ]' (i.logical)?"
 #~ msgstr ""
-#~ "nargs() = %d. Irrelevante ungültige Argumente innerhalb '[ .. ]' (i."
-#~ "logical)?"
+#~ "nargs() = %d. Irrelevante ungültige Argumente innerhalb '[ .. ]' "
+#~ "(i.logical)?"
 
 #~ msgid ""
 #~ "m[<ij-matrix>]: inefficiently indexing single elements - should not "

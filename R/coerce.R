@@ -401,7 +401,13 @@ setAs("matrix", "sparseVector",
 setAs("vector", "sparseVector",
       function(from) .m2V(from))
 setAs(   "ANY", "sparseVector",
-      function(from) as(as.vector(from), "sparseVector"))
+      function(from) {
+          if (is.null(from))
+              stop(gettextf("coercion from \"%s\" to \"%s\" is not defined",
+                            "NULL", "sparseVector"),
+                   domain = NA)
+          as(as.vector(from), "sparseVector")
+      })
 
 
 ## ==== To "kind" ======================================================

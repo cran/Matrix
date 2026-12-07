@@ -11,8 +11,6 @@
 \alias{asUniqueT}
 \alias{aggregateT}
 %
-\alias{uniqTsparse}
-%
 \description{
   Detect or standardize a \code{\linkS4class{TsparseMatrix}} with
   unsorted or duplicated \eqn{(i,j)} pairs.

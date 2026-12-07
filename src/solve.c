@@ -595,6 +595,8 @@ SEXP sparseLU_solve(SEXP a, SEXP b, SEXP sparse)
 			ERROR_SOLVE_OOM("sparseLU", ".gCMatrix");
 		int Bfr = isNull(b) || pap;
 
+		if (m > 0) {
+
 		int k, top, nz, nzmax,
 			*iwork = (int *) R_alloc((size_t) 2 * m, sizeof(int));
 
@@ -654,7 +656,8 @@ SEXP sparseLU_solve(SEXP a, SEXP b, SEXP sparse)
 			_CTYPE_ *work = (_CTYPE_ *) R_alloc((size_t) m, sizeof(_CTYPE_)); \
 			SOLVE_SPARSE_TRIANGULAR(_CTYPE_, L, 1, Bfr, \
 			                        "sparseLU", ".gCMatrix"); \
-			SOLVE_SPARSE_TRIANGULAR(_CTYPE_, U, 0,   1, \
+			Bfr = 1; \
+			SOLVE_SPARSE_TRIANGULAR(_CTYPE_, U, 0, Bfr, \
 			                        "sparseLU", ".gCMatrix"); \
 		} while (0)
 
@@ -686,8 +689,11 @@ SEXP sparseLU_solve(SEXP a, SEXP b, SEXP sparse)
 		if (!B)
 			ERROR_SOLVE_OOM("sparseLU", ".gCMatrix");
 
+		}
+
 		PROTECT(r = CXS2M(B, 1, 'g'));
-		B = Matrix_cs_spfree(B);
+		if (Bfr)
+			B = Matrix_cs_spfree(B);
 	}
 
 	SOLVE_FINISH;
@@ -888,6 +894,9 @@ SEXP dtCMatrix_solve(SEXP a, SEXP b, SEXP sparse)
 			B = M2CXS(b, 1);
 		if (!B)
 			ERROR_SOLVE_OOM("sparseLU", ".gCMatrix");
+		int Bfr = isNull(b);
+
+		if (m > 0) {
 
 		int k, top, nz, nzmax,
 			*iwork = (int *) R_alloc((size_t) 2 * m, sizeof(int));
@@ -895,8 +904,9 @@ SEXP dtCMatrix_solve(SEXP a, SEXP b, SEXP sparse)
 #define SOLVE_SPARSE(_CTYPE_) \
 		do { \
 			_CTYPE_ *work = (_CTYPE_ *) R_alloc((size_t) m, sizeof(_CTYPE_)); \
-			SOLVE_SPARSE_TRIANGULAR(_CTYPE_, A, aul != 'U', isNull(b), \
+			SOLVE_SPARSE_TRIANGULAR(_CTYPE_, A, aul != 'U', Bfr, \
 			                        ".tCMatrix", ".gCMatrix"); \
+			Bfr = 1; \
 		} while (0)
 
 #ifdef MATRIX_ENABLE_ZMATRIX
@@ -919,8 +929,11 @@ SEXP dtCMatrix_solve(SEXP a, SEXP b, SEXP sparse)
 		if (!B)
 			ERROR_SOLVE_OOM(".tCMatrix", ".gCMatrix");
 
+		}
+
 		PROTECT(r = CXS2M(B, 1, (isNull(b)) ? 't' : 'g'));
-		B = Matrix_cs_spfree(B);
+		if (Bfr)
+			B = Matrix_cs_spfree(B);
 	}
 	if (isNull(b))
 		SET_SLOT(r, Matrix_uploSym, auplo);

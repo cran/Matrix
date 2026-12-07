@@ -407,16 +407,14 @@ isCRT <- function(x, cl = getClass(class(x)))
     extends(cl, "CsparseMatrix") || extends(cl, "TsparseMatrix") || extends(cl, "RsparseMatrix")
 boolProd <- function(x,y) {
     ## treat x & y, drop0() & coercing to "n" -- this treats  NA  <==>  1  (!)
-    x <- if(isCRT(x)) .sparse2kind(x, kind="n", drop0=TRUE) else as(drop0(x), "nMatrix")
-    y <- if(isCRT(y)) .sparse2kind(y, kind="n", drop0=TRUE) else as(drop0(y), "nMatrix")
+    x <- as(drop0(x, give.Csparse = FALSE), "nMatrix")
+    y <- as(drop0(y, give.Csparse = FALSE), "nMatrix")
     r <- (abs(x) %*% abs(y)) > 0
-    if(isCRT(r))
-        .sparse2kind(r, kind="n", drop0=TRUE)
-    else # also for "sparseMatrix" cases "indMatrix" (incl "pMatrix") or "diagonalMatrix"
-        ## NB: "diagonalMatrix already *does* drop0(.) when coerced to "nMatrix"
-        as(r, "nMatrix")
+    as(if(isCRT(r)) drop0(r, give.Csparse = FALSE) else r, "nMatrix")
+    ##                                             ^^^^
+    ## also for "sparseMatrix" cases
+    ##     "indMatrix" (incl "pMatrix") or "diagonalMatrix"
 }
-.sparse2kind <- Matrix:::.sparse2kind # (FIXME -- a version of this should be exported!)
 
 ###----- Checking a "Matrix" -----------------------------------------
 
@@ -548,7 +546,7 @@ checkMatrix <- function(m, m.m = if(do.matrix) as(m, "matrix"),
 	Cat(" ok\n")
     }
     if(do.matrix && doSummary) {
-	summList <- lapply(getGroupMembers("Summary"), get,
+	summList <- lapply(setdiff(getGroupMembers("Summary"), "logsumexp"), get,
 			   envir = asNamespace("Matrix"))
 	CatF(" Summary: ")
 	for(f in summList) {
@@ -824,14 +822,16 @@ non0.ij <- function(M) Matrix:::non0.i(as(M, "sparseMatrix"))
 
 triuChk <- function(x, k) {
     ans <- triu(x, k)
+    stopifnot(identical(dim(x), dim(ans)))
     ij <- non0.ij(ans)
-    stopifnot(identical(dim(x), dim(ans)), (ij %*% c(-1,1)) >= k)
+    if(length(ij)) stopifnot((ij %*% c(-1,1)) >= k)
     ans
 }
 
 trilChk <- function(x, k) {
     ans <- tril(x, k)
+    stopifnot(identical(dim(x), dim(ans)))
     ij <- non0.ij(ans)
-    stopifnot(identical(dim(x), dim(ans)), (ij %*% c(-1,1)) <= k)
+    if(length(ij)) stopifnot((ij %*% c(-1,1)) <= k)
     ans
 }

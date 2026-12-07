@@ -1602,6 +1602,19 @@ for(d in list(c(0L, 1L), c(1L, 2L))) {
     stopifnot(identical(B, new("dgeMatrix", Dim = d, x = double(prod(d)))))
 }
 
+
+## segfault in solve(a=<0-by-0>, b=<0-by-n>), n >= 1
+## for a={sparseLU,dtCMatrix}, b={dgCMatrix}
+a00 <- lapply(c("sparseLU", "sparseQR", "dCHMsimpl", "dCHMsuper",
+                "dgCMatrix", "dsCMatrix", "dtCMatrix"),
+              new)
+b0n <- list(new("dgCMatrix"),
+            new("dgCMatrix", Dim = c(0L, 1L), p = c(0L, 0L)),
+            new("dgeMatrix"),
+            new("dgeMatrix", Dim = c(0L, 1L)))
+for (a in a00) for (b in b0n) stopifnot(identical(solve(a, b), b))
+
+
 ## Platform - and other such info -- so we find it in old saved outputs
 .libPaths()
 SysI <- Sys.info()

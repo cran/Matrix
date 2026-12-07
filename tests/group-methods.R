@@ -389,7 +389,7 @@ M.knd <- Matrix:::.M.kind
 cat("Checking all Ops group generics for a set of arguments:\n",
     "-------------------------------------------------------\n", sep='')
 op <- options(warn = 2)#, error=recover)
-for(gr in getGroupMembers("Ops")) {
+for(gr in setdiff(getGroupMembers("Ops"), c("logaddexp", "logsubexp"))) {
   cat(gr,"\n",paste(rep.int("=",nchar(gr)),collapse=""),"\n", sep='')
   v0 <- if(gr == "Arith") numeric() else logical()
   for(f in getGroupMembers(gr)) {
@@ -554,7 +554,7 @@ showProc.time()
 ##
 cat("Checking the Summary group generics for a set of arguments:\n",
     "------------ ======= ------------------------------------------------\n", sep='')
-for(f in getGroupMembers("Summary")) {
+for(f in setdiff(getGroupMembers("Summary"), "logsumexp")) {
   cat(sprintf("%-9s :\n %-7s\n", paste0('"',f,'"'), paste(rep("-", nchar(f)), collapse="")))
   givesVec <- f %in% mVec
   fn <- get(f)

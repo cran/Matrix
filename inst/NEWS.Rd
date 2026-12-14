@@ -3,6 +3,16 @@
 \name{NEWS}
 \title{News for \R{} Package \pkg{Matrix}}
 \newcommand{\MPR}{R-Forge PR##1}
+\section{Changes in version 1.7-8 (2026-12-11)}{
+  \subsection{Compatibility}{
+    \itemize{
+      \item Methods for group generic function \code{Ops} relied on the
+      existence of \code{.Method} in the evaluation frame, but that was
+      not guaranteed under \R{} \eqn{<} 4.7.
+    }
+  }
+}
+
 \section{Changes in version 1.7-7 (2026-12-04)}{
   \subsection{Deprecated and Defunct}{
     \itemize{

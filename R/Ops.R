@@ -10,6 +10,11 @@
 ## > getGroupMembers("Logic") # excluding unary "!" -> ./not.R
 ## [1] "&" "|"
 
+.fixupBody <- function(method) {
+    body(method)[[2L]] <- NULL # delete call to '.checkGroupGeneric'
+    method
+}
+
 .Ops.invalid <- function(x) {
     if(is.object(x))
         gettextf("invalid class \"%s\" in '%s' method", class(x)[1L], "Ops")
@@ -379,7 +384,7 @@ rm(Cmp.Mat.atomic)
 ##  -------  {also used for "Arith"}:
 Ops.x.x <- function(e1, e2)
 {
-    .checkGroupGeneric(.Method@generic, .Generic)
+    .checkGroupGeneric("Ops", .Generic)
     d <- .Ops.checkDim(dim(e1), dim(e2))
     if((dens1 <- extends(c1 <- class(e1), "denseMatrix")))
         gen1 <- extends(c1, "generalMatrix")
@@ -473,7 +478,8 @@ Ops.x.x <- function(e1, e2)
 setMethod("Ops", c(e1 = "dMatrix", e2 = "dMatrix"), Ops.x.x)
 setMethod("Ops", c(e1 = "lMatrix", e2 = "lMatrix"), Ops.x.x)
 ## n*: for "Arith" go via dMatrix, for "Logic" via "lMatrix"
-setMethod("Compare", c(e1 = "nMatrix", e2 = "nMatrix"), Ops.x.x)
+setMethod("Compare", c(e1 = "nMatrix", e2 = "nMatrix"),
+          .fixupBody(Ops.x.x))
 
 ## l o d : depends on *kind* of Ops -- but Ops.x.x works on slots - correctly:
 setMethod("Ops", c(e1="lMatrix", e2="dMatrix"), Ops.x.x)
@@ -1796,7 +1802,7 @@ setMethod("Ops", c(e1 = "vector", e2 = "sparseVector"),
 
 
 Ops.spV.spV <- function(e1, e2) {
-    .checkGroupGeneric(.Method@generic, .Generic)
+    .checkGroupGeneric("Ops", .Generic)
     n1 <- e1@length
     n2 <- e2@length
     if(!n1 || !n2) ## return 0-length :
@@ -1868,7 +1874,7 @@ setMethod("Arith", c(e1 = "sparseVector", e2 = "sparseVector"),
           function(e1, e2) callGeneric(as(e1, "dsparseVector"),
                                        as(e2, "dsparseVector")))
 setMethod("Arith", c(e1 = "dsparseVector", e2 = "dsparseVector"),
-          Ops.spV.spV)
+          .fixupBody(Ops.spV.spV))
 
 ## "Arith"  exception (shortcut)
 setMethod("-", c(e1 = "dsparseVector", e2 = "missing"),
@@ -1881,7 +1887,7 @@ setMethod("Logic", c(e1 = "sparseVector", e2 = "sparseVector"),
                                        as(e2, "lsparseVector")))
 
 setMethod("Logic", c(e1 = "lsparseVector", e2 = "lsparseVector"),
-          Ops.spV.spV)
+          .fixupBody(Ops.spV.spV))
 
 ## "nsparse" have no 'x' slot --> version of Ops.spV.spV..
 ## --------  but also for (nsp.. o lsp..) etc, when  lsp... has no NA
@@ -1896,6 +1902,7 @@ rm(Ops.spV.spV)
 ## 2)  spVec  o  [Mm]atrix : -------------
 
 Ops.M.spV <- function(e1, e2) {
+    .checkGroupGeneric("Ops", .Generic)
     d <- e1@Dim
     n1 <- prod(d)
     n2 <- e2@length
@@ -1921,7 +1928,7 @@ Ops.M.spV <- function(e1, e2) {
 }## {Ops.M.spV}
 
 Ops.spV.M <- function(e1, e2) {
-    .checkGroupGeneric(.Method@generic, .Generic)
+    .checkGroupGeneric("Ops", .Generic)
     n1 <- e1@length
     d <- e2@Dim
     n2 <- prod(d)
@@ -1971,7 +1978,7 @@ rm(Ops.M.spV, Ops.spV.M)
 
 ## Use as S4 method for several signatures ==>  using callGeneric()
 diagOdiag <- function(e1,e2) {
-    .checkGroupGeneric(.Method@generic, .Generic)
+    .checkGroupGeneric("Ops", .Generic)
     ## result should also be diagonal _ if possible _
     r <- callGeneric(.diag.x(e1), .diag.x(e2)) # error if not "compatible"
     ## Check what happens with non-diagonals, i.e. (0 o 0), (FALSE o 0), ...:
@@ -2039,7 +2046,7 @@ rm(diagOdiag)
 ##    {also when other is sparse: do these "here" --
 ##     before conversion to sparse, since that loses "diagonality"}
 diagOtri <- function(e1,e2) {
-    .checkGroupGeneric(.Method@generic, .Generic)
+    .checkGroupGeneric("Ops", .Generic)
     ## result must be triangular
     r <- callGeneric(d1 <- .diag.x(e1), diag(e2)) # error if not "compatible"
     ## Check what happens with non-diagonals, i.e. (0 o 0), (FALSE o 0), ...:
@@ -2348,3 +2355,5 @@ for(DI in diCls) {
     }
 }
 rm(dense.subCl, DI, dMeth, c2, Fun)
+
+rm(.fixupBody)
